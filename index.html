@@ -534,6 +534,85 @@ footer a.social-btn:hover{border-color:var(--mostarda);box-shadow:0 10px 22px #d
  .mobile-nav a.active .mobile-avatar{background:#2e2a12;color:var(--mostarda-viva)}
  .mobile-nav .mobile-avatar{box-shadow:0 0 0 2.5px var(--mostarda)}
 }
+
+/* Restauração da paleta original (17/12): marrom/argila, verde, areia e sálvia de volta;
+   a mostarda fica como contraste/filete, sem substituir as cores da casa. */
+:root{--marrom:#7a4a2b;--terracota:#a85f43;--salvia:#8b977f;--salvia-texto:#68715f}
+:focus-visible{outline-color:var(--argila)}
+.topbar{border-bottom:3px solid var(--argila);box-shadow:inset 0 -6px 0 -3px var(--mostarda)}
+nav.main{border-color:var(--linha)}
+nav.main a:hover{background:var(--papel2);color:var(--verde2)}
+nav.main a.active{background:var(--verde2);color:#fff;box-shadow:inset 0 -4px 0 var(--mostarda-viva)}
+.top-date b{color:var(--argila)}
+.top-player{border-color:var(--linha)}
+.play{background:var(--verde2);color:#fff;box-shadow:0 0 0 2px var(--mostarda-suave),0 8px 20px #42543c33}
+.play:hover{background:var(--argila)}
+.top-radio .eq i{background:var(--terracota)}
+.btn:not(.ghost):not(.danger):not(.clay){background:var(--verde2);border-color:var(--verde2);color:#fff;font-weight:700;box-shadow:inset 0 -4px 0 var(--mostarda),0 10px 24px #42543c2e}
+.btn:not(.ghost):not(.danger):not(.clay):hover{background:var(--argila);border-color:var(--argila)}
+.btn.ghost{border:2px solid var(--verde2);color:var(--verde2);font-weight:700;background:transparent;box-shadow:inset 0 -3px 0 var(--mostarda-suave)}
+.btn.ghost:hover{background:var(--papel2);border-color:var(--argila);color:var(--marrom)}
+.btn.clay{background:var(--argila);border-color:var(--argila);color:#fff;box-shadow:inset 0 -4px 0 var(--mostarda-viva)}
+.btn.clay:hover{background:var(--marrom);border-color:var(--marrom)}
+.account-btn,nav.main .account-btn{background:var(--verde2);border-color:var(--verde2);color:#fff;box-shadow:inset 0 -3px 0 var(--mostarda),0 8px 20px #42543c2e}
+.account-btn:hover,.account-btn.active{background:var(--argila);border-color:var(--argila);color:#fff}
+.mono{color:var(--verde2)}
+.head .mono:before,.hero-copy .mono:before,.section .mono:before{background:linear-gradient(90deg,var(--argila),var(--mostarda-viva))}
+.hero-copy .mono,.tv-section .mono,.profile-hero .mono{color:#f1dfbd}
+h1 em,h2 em{color:var(--verde);background:linear-gradient(transparent 78%,#eecf7d80 78%)}
+.head h2 em,.section h2 em{color:var(--verde)}
+.hero-copy h1 em,.tv-section h2 em,.profile-hero h1 em{color:#f1dfbd;background:linear-gradient(transparent 82%,#d2a01688 82%)}
+.meta{border-top:2px solid var(--linha)}
+.hero-copy .meta{border-top-color:var(--terracota)}
+.strip{background:linear-gradient(90deg,var(--papel2),#fffdf766,var(--papel2));border-block:2px solid var(--linha);color:var(--salvia-texto)}
+.strip span:first-child{color:var(--argila);font-weight:700}
+.producer-ticker{border-bottom:4px solid var(--argila)}
+.ticker-label{background:var(--argila);color:#fff}
+.ticker-label i{background:var(--mostarda-viva)}
+.ticker-item b{color:#e9c766}
+.ticker-sep{color:#d99a6c}
+.ticker-item:hover{color:#f1dfbd}
+.tag{border:1.5px solid var(--salvia);background:#fffdf780;color:var(--verde2);font-weight:700}
+.tag.clay{color:var(--argila);border-color:#c9a184;background:#fff7e880}
+.card figure{border-bottom:4px solid var(--argila);box-shadow:0 3px 0 var(--mostarda-suave)}
+.card .info{border-bottom:2px solid var(--linha)}
+.card:hover h3{text-decoration-color:var(--argila)}
+.card a{color:var(--verde2);font-weight:700}
+.card a:hover{color:var(--argila)}
+.producer-card{border-top:4px solid var(--argila)}
+.job-card{border-top:4px solid var(--verde)}
+.facts article{border-top:4px solid var(--mostarda)}
+.agroagenda-steps article{border-top:4px solid var(--verde2)}
+.account-card{border-top:4px solid var(--terracota)}
+.quote-card{border-top:3px solid var(--argila)}
+.quote-card small{color:var(--argila)}
+.producer-links a{border-left:4px solid var(--argila)}
+.producer-links a:hover{background:var(--papel2)}
+.agroagenda-steps b{background:var(--verde2);color:#fff;box-shadow:0 0 0 2px var(--mostarda-suave)}
+.facts b{color:var(--argila)}
+.filters button,.jobs-filters button,.weather-actions button,.city-choice{border-color:var(--salvia);color:var(--verde2);background:transparent}
+.filters button:hover,.jobs-filters button:hover,.weather-actions button:hover,.city-choice:hover{background:var(--papel2);color:var(--marrom);border-color:var(--argila)}
+.filters button.active,.jobs-filters button.active{background:var(--verde2);border-color:var(--verde2);color:#fff;font-weight:700;box-shadow:inset 0 -3px 0 var(--mostarda-viva)}
+.interest-grid label:has(input:checked){background:var(--papel2);border-color:var(--argila);color:var(--marrom);font-weight:700}
+.interest-grid input{accent-color:var(--argila)}
+.tv-points span{border-color:#8b977f88;background:#5d705233;color:#f6f1e6}
+.tv-stage{border:2px solid var(--argila);box-shadow:0 0 0 3px var(--mostarda-suave)}
+.partner-nav button{border-color:var(--salvia);color:var(--verde2)}
+.partner-nav button:hover{background:var(--verde2);border-color:var(--verde2);color:#fff;box-shadow:inset 0 -3px 0 var(--mostarda-viva)}
+.timeline{border-left-color:var(--linha)}
+.timeline article:before{background:var(--argila);border-color:var(--mostarda-viva)}
+.timeline time{color:var(--verde2)}
+input:focus,select:focus,textarea:focus{border-color:var(--argila);box-shadow:0 0 0 3px #eecf7d88}
+footer{border-top:5px solid var(--argila)}
+footer h3{text-decoration:underline;text-decoration-color:var(--mostarda);text-decoration-thickness:3px;text-underline-offset:6px}
+footer a.social-btn{border-color:var(--linha)}
+footer a.social-btn:hover{border-color:var(--argila);box-shadow:0 10px 22px #9a5f3d33}
+@media(max-width:760px){
+ .mobile-nav{border:1.5px solid var(--linha)}
+ .mobile-nav a.active{background:var(--verde2);color:#fff;font-weight:700;box-shadow:inset 0 -3px 0 var(--mostarda-viva),0 8px 18px #42543c40}
+ .mobile-nav a.active .mobile-avatar{background:#fffdf7;color:var(--verde2)}
+ .mobile-nav .mobile-avatar{background:var(--verde);color:#fff;box-shadow:0 0 0 2.5px var(--mostarda)}
+}
 </style>
 </head>
 <body>
