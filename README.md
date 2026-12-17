@@ -68,3 +68,19 @@ família/fé só com publicação pública dele, sem dados de menores.
 ## Banner acima, TV abaixo
 Banner Manifesto antes da seção TV. Player no enquadramento real do stream
 (856×480), sem poster genérico e sem tarjas: vídeo preenche o quadro.
+
+## Painel do produtor — ticker, cotações e meteorologia
+Banner fino fixo no topo com notícias da agricultura familiar e cotações
+(arroba do boi, soja, milho, café, cacau, feijão, arroz, leite e dólar PTAX),
+pausando ao passar o mouse ou focar. Na Início, o Painel do produtor reúne:
+meteorologia simples por cidade ou GPS (chuva de hoje, chance e próximos
+7 dias, via Open-Meteo, com atalho para avisos oficiais do INMET), cotações
+com data e fonte e atalhos para MDA/editais e preços oficiais da CONAB.
+
+Cotações agropecuárias ficam em `cotacoes.json`, atualizadas em dias úteis
+pela automação `.github/workflows/cotacoes.yml`
+(`scripts/atualizar-cotacoes.py`): só grava com valor, variação e data
+válidos de todos os itens; se a fonte falhar, preserva a última cotação com
+a data dela. Dólar PTAX é buscado ao vivo na API oficial do Banco Central.
+Indicadores CEPEA/ESALQ são CC BY-NC: uso comercial exige autorização do
+CEPEA — confirmar antes de monetizar o portal.

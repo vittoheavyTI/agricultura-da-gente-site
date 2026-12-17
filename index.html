@@ -144,10 +144,52 @@ footer{padding:54px 4.1vw 36px;border-top:1px solid var(--linha);display:grid;gr
 .hero-media video.is-playing{opacity:1}
 @media(max-width:760px){.topbar{gap:8px;padding-inline:12px}.brand img{height:46px;max-width:118px}.top-radio{padding:4px 10px 4px 4px;gap:7px}.top-radio .play{width:38px;height:38px;flex-basis:38px}.top-radio strong{font-size:11.5px;white-space:nowrap}.top-radio .eq{display:none}.menu-btn{padding:8px 12px}.tv-layout{grid-template-columns:1fr}.tv-stage{padding:9px;border-radius:18px}}
 @media(prefers-reduced-motion:reduce){.hero-media video{display:none}.top-radio.playing .eq i{animation:none}}
+
+/* Painel do produtor: ticker fixo, cotações e meteorologia */
+body{padding-top:36px}.topbar{top:36px!important}.skip:focus{top:48px}
+.producer-ticker{position:fixed;inset:0 0 auto 0;height:36px;z-index:80;display:flex;align-items:stretch;background:#22301f;color:#fffdf7;border-bottom:1px solid #d7e5bd55;box-shadow:0 8px 24px #22301f33;font-size:12.5px}
+.ticker-label{display:flex;align-items:center;gap:7px;flex:0 0 auto;padding:0 14px;background:#9a5f3d;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:11px}
+.ticker-label i{width:7px;height:7px;border-radius:50%;background:#fff;animation:pulse 2.4s infinite}
+.ticker-viewport{position:relative;flex:1;overflow:hidden;display:flex;align-items:center;mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.ticker-track{display:flex;align-items:center;width:max-content;animation:tickerMove 75s linear infinite;will-change:transform}
+.producer-ticker:hover .ticker-track,.producer-ticker:focus-within .ticker-track{animation-play-state:paused}
+@keyframes tickerMove{to{transform:translateX(-50%)}}
+.ticker-item{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;padding:0 18px;color:#fffdf7;text-decoration:none}
+.ticker-item b{color:#f1dfbd}.ticker-item .up{color:#b7e4a8}.ticker-item .down{color:#ffc4a3}.ticker-sep{color:#d7e5bd88}
+.producer-panel{background:linear-gradient(180deg,#fffdf7,#f6f1e6)}
+.producer-grid{display:grid;grid-template-columns:minmax(320px,1.05fr) minmax(320px,.95fr);gap:22px;align-items:start}
+.producer-card{background:#fffdf7;border:1px solid var(--linha);border-radius:22px;padding:24px;box-shadow:0 18px 45px #42543c18}
+.producer-card h3{font-size:28px;margin-bottom:8px}.producer-card p{color:#5b6557}
+.weather-form{display:flex;gap:9px;margin:18px 0 10px}.weather-form input{flex:1;min-width:0}
+.weather-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.weather-actions button,.city-choice{border:1px solid #8b977f;background:transparent;color:var(--verde2);border-radius:999px;padding:8px 13px;font-size:12.5px}
+.weather-actions button:hover,.city-choice:hover{background:var(--verde2);color:#fff}
+.weather-now{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:#42543c;color:#fffdf7;border-radius:18px;padding:20px}
+.weather-temp{font-family:Georgia,serif;font-size:58px;line-height:1}.weather-now small{color:#e9e1cf}
+.weather-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.weather-stats span{background:var(--papel);border:1px solid var(--linha);border-radius:14px;padding:12px;font-size:12px;color:#68715f}
+.weather-stats b{display:block;color:var(--tinta);font-size:17px}
+.forecast{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:14px}
+.forecast article{border:1px solid var(--linha);border-radius:14px;padding:11px 8px;text-align:center;background:#fff;font-size:11.5px;color:#68715f}
+.forecast b{display:block;color:var(--tinta);font-size:13px}.forecast .rain{color:#27648a;font-weight:700}
+.quote-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.quote-card{border:1px solid var(--linha);border-radius:16px;padding:15px;background:var(--papel)}
+.quote-card small{display:block;color:#68715f;text-transform:uppercase;letter-spacing:.06em;font-size:10.5px}
+.quote-card strong{font-family:Georgia,serif;font-size:25px;font-weight:400;color:var(--verde2)}
+.quote-card span{font-size:12px}.quote-card .up{color:#2f6b45}.quote-card .down{color:#9b3428}
+.producer-links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.producer-links a{display:block;border:1px solid var(--linha);border-radius:16px;padding:15px;text-decoration:none;background:#fff}
+.producer-links b{display:block;color:var(--verde2)}.producer-links span{font-size:12.5px;color:#68715f}
+.source-note{font-size:12px;line-height:1.65;color:#68715f}
+@media(max-width:900px){.producer-grid{grid-template-columns:1fr}.forecast{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:560px){.ticker-label{padding:0 10px}.ticker-label span{display:none}.weather-form{flex-direction:column}.weather-now{grid-template-columns:1fr}.weather-stats,.quote-grid,.producer-links{grid-template-columns:1fr 1fr}.forecast{grid-template-columns:repeat(2,1fr)}.producer-card{padding:19px}}
+@media(prefers-reduced-motion:reduce){.ticker-track{animation:none}.ticker-viewport{overflow-x:auto}}
+
 </style>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="producer-ticker" aria-label="Notícias e cotações para o produtor"><div class="ticker-label"><i aria-hidden="true"></i><span>Do campo</span></div><div class="ticker-viewport"><div class="ticker-track" id="tickerTrack"><span class="ticker-item">Carregando notícias e cotações…</span></div></div></div>
 <div id="app" aria-live="polite"><main style="max-width:760px;margin:12vh auto;padding:24px;font-family:Georgia,serif"><h1>Agricultura da Gente</h1><p>Carregando a prévia… Se esta mensagem permanecer, ative o JavaScript do navegador.</p></main></div><noscript><main style="max-width:760px;margin:12vh auto;padding:24px"><h1>Agricultura da Gente</h1><p>Esta prévia precisa de JavaScript ativado para abrir.</p></main></noscript>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
@@ -248,7 +290,7 @@ function homePage(){setSEO('inicio');const s=DB.settings,news=DB.news.filter(n=>
  return shell('inicio',`<section class="hero hero-home"><div class="hero-media" aria-hidden="true"><img src="${esc(s.heroPosterUrl||HERO_BG.poster)}" alt="">${(s.heroVideoUrl||HERO_BG.video)?`<video id="heroBgVideo" autoplay muted defaultmuted loop playsinline webkit-playsinline disablepictureinpicture preload="auto" aria-hidden="true" tabindex="-1" onerror="this.remove()"><source src="${esc(s.heroVideoUrl||HERO_BG.video)}" type="video/mp4"></video>`:''}</div><div class="hero-shade" aria-hidden="true"></div><div class="hero-copy"><p class="mono">Notícias · Rádio · Agricultura familiar</p><h1>${s.heroTitle}</h1><p class="lead">${esc(s.heroText)}</p><div class="cta"><a class="btn" href="#/noticias">Ler as notícias</a><a class="btn ghost" href="#/radio">Programação da rádio</a></div><div class="meta"><span><b>Mais de 35 anos</b>de televisão</span><span><b>Mais de 25 anos</b>comunicando o agro</span><span><b>Fábio Rocha</b>jornalista e CEO</span></div></div></section>
  <div class="strip"><span>Em Destaque</span><span>Canal TV Agricultura da Gente</span><span>Painel do Dia</span><span>Curadoria da Redação</span><span>Parceiros do agro</span></div>
 
- <section class="manifesto-banner" aria-label="Manifesto Agro Familiar Brasileiro"><figure><img src="https://agriculturadagente.com.br/wp-content/uploads/2026/11/Manifesto-Agro-Familiar-Brasileiro-2-1024x379.webp" alt="Manifesto Agro Familiar Brasileiro — Agricultura da Gente" loading="lazy"><figcaption><strong>Familiar, comunitária e sustentável.</strong><span>Da Bahia para o Nordeste. Do Nordeste para o Brasil.</span></figcaption></figure></section>
+ ${producerPanel()}<section class="manifesto-banner" aria-label="Manifesto Agro Familiar Brasileiro"><figure><img src="https://agriculturadagente.com.br/wp-content/uploads/2026/11/Manifesto-Agro-Familiar-Brasileiro-2-1024x379.webp" alt="Manifesto Agro Familiar Brasileiro — Agricultura da Gente" loading="lazy"><figcaption><strong>Familiar, comunitária e sustentável.</strong><span>Da Bahia para o Nordeste. Do Nordeste para o Brasil.</span></figcaption></figure></section>
  <section class="section tv-section" aria-label="TV Agricultura da Gente ao vivo"><div class="tv-layout"><div class="tv-copy"><p class="mono">Canal TV · Ao vivo</p><h2>TV Agricultura da Gente, <em>a imagem de quem vive da terra.</em></h2><p>Reportagens, entrevistas e coberturas em campo e em eventos da agricultura familiar, com a comunicação de Fábio Rocha e da equipe da Agricultura da Gente. Assista aqui mesmo, sem sair do site: aperte o play e acompanhe a programação do canal.</p><div class="tv-points"><span>Reportagens</span><span>Entrevistas</span><span>Feiras e eventos</span><span>Histórias do território</span></div><button class="btn" type="button" onclick="startTv('tvPlayerHome','tvStatusHome')">▶ Assistir à TV ao vivo</button></div><div class="tv-stage"><video id="tvPlayerHome" controls playsinline preload="none" aria-label="Canal TV Agricultura da Gente ao vivo"></video><p class="tv-status" id="tvStatusHome"><b>Canal TV Agricultura da Gente</b> · aperte o play para assistir aqui.</p></div></div></section>
  <section class="section"><div class="head"><div><p class="mono">Notícias</p><h2>Do campo para <em>você</em></h2></div><p>Colheita, cultura, agenda, políticas públicas e histórias de quem faz o alimento chegar à mesa. Manchetes reais publicadas no agriculturadagente.com.br.</p></div><div class="grid three">${news.map(newsCard).join('')}</div><div class="cta"><a class="btn ghost" href="#/noticias">Ver todas as notícias</a></div></section>
  <section class="section alt"><div class="story"><img src="${IMG.cerrado}" alt="Paisagem do Cerrado"><div><p class="mono">Quem somos</p><p class="big">Somos um <em>hub de desenvolvimento</em> para a agricultura familiar.</p><p>Portal, rádio, podcasts, documentários, encontros e formação são instrumentos. O fim é gerar oportunidade, renda e reconhecimento para o agricultor familiar, sua família e sua comunidade — com atenção especial a mulheres e jovens. À frente, Fábio Rocha: jornalista e gestor de comunicação e mídias, com mais de 30 anos transformando informação em conexão.</p><div class="numbers"><span><b>Escutar</b>comunicar · conectar</span><span><b>Encontrar</b>articular parceiros</span><span><b>Acompanhar</b>até a oportunidade chegar</span></div></div></div></section>
@@ -391,7 +433,7 @@ function initPartnerCarousel(){const v=document.getElementById('partnerCarousel'
  if(!reduced)partnerTimer=setInterval(()=>{if(!paused&&!dragging&&!document.hidden&&document.body.contains(v))partnerSlide(1)},3500)}
 function render(){try{applyIdentity();const raw=(location.hash||'#/').replace(/^#\/?/,'');const [path,param]=raw.split('/');let html;
  if(!path)html=homePage();else if(path==='radio')html=radioPage();else if(path==='noticias')html=newsPage();else if(path==='noticia')html=newsDetail(param);else if(path==='produtores')html=producersPage();else if(path==='produtor')html=producerDetail(param);else if(path==='sobre')html=aboutPage();else if(path==='contato')html=contactPage();else if(['privacidade','termos'].includes(path))html=infoPage(path);else if(path==='admin')html=adminPage();else html=notFound();
- document.getElementById('app').innerHTML=html;window.scrollTo({top:0,behavior:'instant'});initHeroVideo();initPartnerCarousel();}catch(e){try{DB=seed(defaultData());document.getElementById('app').innerHTML=homePage();initHeroVideo();initPartnerCarousel()}catch(e2){document.getElementById('app').innerHTML='<main style="max-width:760px;margin:12vh auto;padding:24px"><h1>Agricultura da Gente</h1><p>Não foi possível carregar a prévia neste navegador. Tente recarregar a página.</p></main>'}}}
+ document.getElementById('app').innerHTML=html;window.scrollTo({top:0,behavior:'instant'});initHeroVideo();initPartnerCarousel();initProducerPanel();}catch(e){try{DB=seed(defaultData());document.getElementById('app').innerHTML=homePage();initHeroVideo();initPartnerCarousel()}catch(e2){document.getElementById('app').innerHTML='<main style="max-width:760px;margin:12vh auto;padding:24px"><h1>Agricultura da Gente</h1><p>Não foi possível carregar a prévia neste navegador. Tente recarregar a página.</p></main>'}}}
 
 let instagramEmbedScript=null;
 function loadInstagramEmbed(trigger){
@@ -409,6 +451,135 @@ function loadInstagramEmbed(trigger){
  }else{instagramEmbedScript.addEventListener('load',process,{once:true});instagramEmbedScript.addEventListener('error',fallback,{once:true})}
  setTimeout(fallback,10000);
 }
+
+/* ===== Painel do produtor: ticker, cotações e meteorologia =====
+   Cotações agropecuárias: valores publicados com data e fonte em cotacoes.json
+   (atualizado por automação no repositório). Dólar: PTAX oficial do Banco
+   Central, buscado ao vivo. Clima: Open-Meteo (geocodificação + previsão).
+   Nenhum valor é inventado: sem fonte/data, o item não entra. */
+let QUOTES=[
+ {label:'Boi gordo · média SP',value:394.30,unit:'R$/@',variation:-0.05,date:'2026-12-16',source:'CEPEA/ESALQ via Notícias Agrícolas'},
+ {label:'Soja · Paraná',value:158.23,unit:'R$/saca 60 kg',variation:-0.75,date:'2026-12-16',source:'CEPEA/ESALQ via Notícias Agrícolas'},
+ {label:'Milho · ESALQ/B3',value:65.92,unit:'R$/saca 60 kg',variation:-0.24,date:'2026-12-16',source:'CEPEA/ESALQ via Notícias Agrícolas'},
+ {label:'Café arábica',value:1652.74,unit:'R$/saca 60 kg',variation:-1.19,date:'2026-12-16',source:'CEPEA/ESALQ via Notícias Agrícolas'},
+ {label:'Cacau convencional · BA',value:237.00,unit:'R$/@',variation:-0.84,date:'2026-12-16',source:'Mercado do Cacau via Notícias Agrícolas'},
+ {label:'Feijão preto · Curitiba',value:319.82,unit:'R$/saca 60 kg',variation:-0.77,date:'2026-12-16',source:'CEPEA/CNA via Notícias Agrícolas'},
+ {label:'Arroz em casca · RS',value:80.49,unit:'R$/saca 50 kg',variation:0,date:'2026-12-16',source:'ESALQ/Senar-RS via Notícias Agrícolas'},
+ {label:'Leite ao produtor · BA',value:2.8943,unit:'R$/litro',variation:0.82,date:'2026-12-01',source:'CEPEA/ESALQ via Notícias Agrícolas'}
+];
+let dollarQuote=null,quotesLoaded=false,dollarLoaded=false;
+const fmtBRL=(v,d=2)=>Number(v).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const fmtDateBR=iso=>{const p=String(iso||'').slice(0,10).split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:iso};
+const variationHtml=v=>{if(v===null||v===undefined||isNaN(v))return '';const n=Number(v);return '<span class="'+(n>0?'up':n<0?'down':'')+'">'+(n>0?'▲ ':n<0?'▼ ':'■ ')+fmtBRL(Math.abs(n))+'%</span>'};
+function quoteTickerItem(q){return '<a class="ticker-item" href="#painel-produtor"><b>'+esc(q.label)+'</b> '+esc(q.unit)+' '+fmtBRL(q.value,Number(q.value)<10?4:2)+' '+variationHtml(q.variation)+'<small>('+fmtDateBR(q.date)+')</small></a><span class="ticker-sep">•</span>'}
+function buildTicker(){
+ const track=document.getElementById('tickerTrack');if(!track)return;
+ const news=(DB&&Array.isArray(DB.news)?DB.news.filter(n=>n.active).slice(0,5):[]).map(n=>'<a class="ticker-item" href="#/noticia/'+esc(n.slug)+'"><b>'+esc(n.category||'Notícia')+'</b> '+esc(n.title)+'</a><span class="ticker-sep">•</span>');
+ const quotes=QUOTES.map(quoteTickerItem);
+ const dollar=dollarQuote?['<a class="ticker-item" href="#painel-produtor"><b>Dólar PTAX venda</b> R$ '+fmtBRL(dollarQuote.value,4)+'<small>('+fmtDateBR(dollarQuote.date)+' · Banco Central)</small></a><span class="ticker-sep">•</span>']:[];
+ const items=[];const max=Math.max(news.length,quotes.length);
+ for(let i=0;i<max;i++){if(quotes[i])items.push(quotes[i]);if(i===1&&dollar[0])items.push(dollar[0]);if(news[i])items.push(news[i])}
+ if(!dollar[0])items.splice(2,0,'<span class="ticker-item"><b>Dólar PTAX</b> consultando Banco Central…</span><span class="ticker-sep">•</span>');
+ const html=items.join('');
+ track.innerHTML=html+'<span aria-hidden="true" style="display:contents">'+html+'</span>';
+}
+async function loadQuotesFile(){
+ if(quotesLoaded)return;quotesLoaded=true;
+ try{
+  const r=await fetch('cotacoes.json',{cache:'no-store'});if(!r.ok)throw new Error('sem arquivo');
+  const j=await r.json();
+  if(j&&Array.isArray(j.items)&&j.items.length&&j.items.every(q=>q.label&&isFinite(q.value)&&q.unit&&q.date&&q.source)){QUOTES=j.items;buildTicker();renderQuoteCards()}
+ }catch(e){/* mantém a última cotação embutida, sempre com data */}
+}
+async function loadDollar(){
+ if(dollarLoaded)return;dollarLoaded=true;
+ try{
+  const end=new Date(),start=new Date(Date.now()-12*864e5);
+  const f=d=>String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'-'+d.getFullYear();
+  const url="https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@dataInicial='"+f(start)+"'&@dataFinalCotacao='"+f(end)+"'&$format=json";
+  const r=await fetch(url);if(!r.ok)throw new Error('PTAX indisponível');
+  const j=await r.json();const rows=(j&&j.value||[]).filter(x=>isFinite(x.cotacaoVenda));
+  if(rows.length){const last=rows[rows.length-1];dollarQuote={value:Number(last.cotacaoVenda),date:String(last.dataHoraCotacao||'').slice(0,10)};buildTicker();renderQuoteCards()}
+ }catch(e){/* ticker segue com notícias e cotações datadas */}
+}
+function quoteCardsHtml(){
+ const cards=QUOTES.slice(0,6).map(q=>'<article class="quote-card"><small>'+esc(q.label)+'</small><strong>R$ '+fmtBRL(q.value,Number(q.value)<10?4:2)+'</strong> <span>'+esc(q.unit.replace('R$/','/'))+'</span><br>'+variationHtml(q.variation)+' <span>'+fmtDateBR(q.date)+'</span></article>').join('');
+ const dollar=dollarQuote?'<article class="quote-card"><small>Dólar PTAX · venda</small><strong>R$ '+fmtBRL(dollarQuote.value,4)+'</strong><br><span>'+fmtDateBR(dollarQuote.date)+' · Banco Central</span></article>':'<article class="quote-card"><small>Dólar PTAX · venda</small><strong>Consultando…</strong><br><span>Banco Central do Brasil</span></article>';
+ return cards+dollar;
+}
+function renderQuoteCards(){const el=document.getElementById('quoteCards');if(el)el.innerHTML=quoteCardsHtml();const note=document.getElementById('quoteSourceNote');if(note&&QUOTES[0])note.innerHTML='Fonte das cotações agropecuárias: '+esc(QUOTES[0].source)+', valores de '+fmtDateBR(QUOTES[0].date)+' (leite pode ter data própria). Dólar PTAX ao vivo do Banco Central. Cotação é referência de mercado, não preço garantido na sua praça: confirme frete, qualidade e condições antes de fechar negócio. <a href="https://www.noticiasagricolas.com.br/cotacoes/" target="_blank" rel="noopener">Ver cotações completas</a> · <a href="https://www.gov.br/conab/pt-br/atuacao/informacoes-agropecuarias/precos-agropecuarios" target="_blank" rel="noopener">Preços oficiais CONAB</a>.'}
+function producerPanel(){
+ return `<section class="section producer-panel" id="painel-produtor" aria-label="Painel do produtor">
+  <div class="head"><div><p class="mono">Painel do produtor</p><h2>Tempo, preço e <em>oportunidade</em></h2></div><p>Para quem vive da agricultura familiar: previsão de chuva da sua cidade, cotações com data e fonte, alertas oficiais e caminhos de comercialização — sem sair da página.</p></div>
+  <div class="producer-grid">
+   <article class="producer-card" aria-label="Meteorologia local">
+    <p class="mono">Meteorologia</p><h3>Vai chover na sua roça?</h3>
+    <p>Digite a cidade ou use a localização do celular. Mostramos chuva de hoje, chance de chuva e os próximos 7 dias.</p>
+    <form class="weather-form" onsubmit="searchWeather(event)"><label class="sr-only" for="weatherCity" style="position:absolute;left:-9999px">Cidade</label><input id="weatherCity" name="cidade" placeholder="Ex.: Barreiras, BA" autocomplete="address-level2"><button class="btn" type="submit">Consultar</button></form>
+    <div class="weather-actions"><button type="button" onclick="weatherByGps()">Usar minha localização</button>${['Barreiras','Luís Eduardo Magalhães','São Desidério','Itabuna','Vitória da Conquista','Salvador'].map(c=>`<button type="button" onclick="weatherCity('${c}')">${c}</button>`).join('')}</div>
+    <div id="weatherResult" aria-live="polite"><p class="source-note">Carregando previsão de Barreiras/BA…</p></div>
+    <p class="source-note">Previsão: Open-Meteo. Aviso oficial de tempo severo: <a href="https://avisos.inmet.gov.br" target="_blank" rel="noopener">INMET</a>. Em emergência, Defesa Civil 199.</p>
+   </article>
+   <article class="producer-card" aria-label="Cotações">
+    <p class="mono">Cotações</p><h3>Preço com data e fonte</h3>
+    <p>Arroba do boi, grãos, café, cacau, feijão, arroz, leite e dólar — para negociar sabendo a referência do mercado.</p>
+    <div class="quote-grid" id="quoteCards">${quoteCardsHtml()}</div>
+    <p class="source-note" id="quoteSourceNote"></p>
+    <div class="producer-links">
+     <a href="https://www.gov.br/mda/pt-br/noticias" target="_blank" rel="noopener"><b>Agricultura familiar · MDA</b><span>Editais, Pronaf, PAA, PNAE e políticas públicas</span></a>
+     <a href="https://avisos.inmet.gov.br" target="_blank" rel="noopener"><b>Alertas do INMET</b><span>Chuva intensa, seca, calor e vento</span></a>
+     <a href="#/noticias"><b>Notícias da Agricultura da Gente</b><span>Curadoria do portal e das redes</span></a>
+     <a href="#/contato"><b>Fale com a gente</b><span>Conte o preço e a chuva da sua comunidade</span></a>
+    </div>
+   </article>
+  </div></section>`;
+}
+const WEATHER_CODES={0:'Céu limpo',1:'Predominantemente limpo',2:'Parcialmente nublado',3:'Nublado',45:'Neblina',48:'Neblina com geada',51:'Garoa leve',53:'Garoa',55:'Garoa forte',56:'Garoa congelante',57:'Garoa congelante forte',61:'Chuva leve',63:'Chuva',65:'Chuva forte',66:'Chuva congelante',67:'Chuva congelante forte',71:'Neve leve',73:'Neve',75:'Neve forte',77:'Grãos de neve',80:'Pancadas leves',81:'Pancadas de chuva',82:'Pancadas fortes',85:'Pancadas de neve',86:'Pancadas de neve fortes',95:'Trovoada',96:'Trovoada com granizo',99:'Trovoada com granizo forte'};
+let weatherPlace=null;
+try{weatherPlace=JSON.parse(storage.get('agricultura-clima-local')||'null')}catch(e){}
+if(!weatherPlace||!isFinite(weatherPlace.latitude))weatherPlace={name:'Barreiras',admin1:'Bahia',latitude:-12.15278,longitude:-44.99};
+async function fetchWeather(place){
+ const el=document.getElementById('weatherResult');if(!el)return;
+ el.innerHTML='<p class="source-note">Consultando previsão de '+esc(place.name)+'...</p>';
+ try{
+  const params=new URLSearchParams({latitude:place.latitude,longitude:place.longitude,timezone:'auto',forecast_days:'7',current:'temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m',hourly:'precipitation_probability,precipitation',daily:'weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,sunrise,sunset'});
+  const r=await fetch('https://api.open-meteo.com/v1/forecast?'+params.toString());if(!r.ok)throw new Error('previsão indisponível');
+  const j=await r.json(),c=j.current||{},d=j.daily||{};
+  const total7=(d.precipitation_sum||[]).reduce((a,b)=>a+(Number(b)||0),0);
+  const wettest=(d.precipitation_sum||[]).reduce((best,v,i)=>Number(v)>Number(d.precipitation_sum[best]||0)?i:best,0);
+  const dayName=iso=>new Date(iso+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'short'}).replace('.','');
+  const cards=(d.time||[]).map((iso,i)=>'<article><b>'+(i===0?'Hoje':dayName(iso))+'</b>'+esc(WEATHER_CODES[d.weather_code[i]]||'Tempo variável')+'<br>'+Math.round(d.temperature_2m_min[i])+'° / '+Math.round(d.temperature_2m_max[i])+'°<br><span class="rain">Chuva '+fmtBRL(d.precipitation_sum[i]||0,1)+' mm</span><br>Chance '+(d.precipitation_probability_max[i]??'—')+'%</article>').join('');
+  el.innerHTML='<div class="weather-now"><div class="weather-temp">'+Math.round(c.temperature_2m)+'°C</div><div><strong>'+esc(place.name)+(place.admin1?' · '+esc(place.admin1):'')+'</strong><br>'+esc(WEATHER_CODES[c.weather_code]||'Tempo variável')+'<br><small>Sensação '+Math.round(c.apparent_temperature)+'°C · umidade '+Math.round(c.relative_humidity_2m)+'% · vento '+Math.round(c.wind_speed_10m)+' km/h</small></div></div>'
+   +'<div class="weather-stats"><span>Chuva hoje<b>'+fmtBRL(d.precipitation_sum?.[0]||0,1)+' mm</b>chance '+(d.precipitation_probability_max?.[0]??'—')+'%</span><span>Próximos 7 dias<b>'+fmtBRL(total7,1)+' mm</b>total previsto</span><span>Dia mais chuvoso<b>'+(wettest===0?'Hoje':dayName(d.time[wettest]))+'</b>'+fmtBRL(d.precipitation_sum?.[wettest]||0,1)+' mm previstos</span></div>'
+   +'<div class="forecast">'+cards+'</div>';
+  weatherPlace=place;storage.set('agricultura-clima-local',JSON.stringify(place));
+ }catch(e){el.innerHTML='<p class="source-note">Não foi possível consultar a previsão agora. Tente de novo em instantes ou veja os <a href="https://avisos.inmet.gov.br" target="_blank" rel="noopener">avisos do INMET</a>.</p>'}
+}
+async function weatherCity(name){
+ const el=document.getElementById('weatherResult');if(el)el.innerHTML='<p class="source-note">Procurando '+esc(name)+'...</p>';
+ try{
+  const params=new URLSearchParams({name:name,count:'8',language:'pt',format:'json',countryCode:'BR'});
+  const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?'+params.toString());if(!r.ok)throw new Error('busca indisponível');
+  const j=await r.json();const results=(j.results||[]).filter(x=>x.country_code==='BR');
+  if(!results.length)throw new Error('cidade não encontrada');
+  const exact=results.filter(x=>x.name.toLocaleLowerCase('pt-BR')===name.toLocaleLowerCase('pt-BR'));
+  if(exact.length===1||results.length===1){const x=exact[0]||results[0];fetchWeather({name:x.name,admin1:x.admin1||'',latitude:x.latitude,longitude:x.longitude});return}
+  if(el)el.innerHTML='<p>Encontrei mais de um lugar. Qual é o seu?</p><div class="weather-actions">'+results.slice(0,6).map((x,i)=>'<button type="button" class="city-choice" data-weather-choice="'+i+'">'+esc(x.name)+(x.admin1?' · '+esc(x.admin1):'')+'</button>').join('')+'</div>';
+  el.querySelectorAll('[data-weather-choice]').forEach(btn=>btn.addEventListener('click',()=>{const x=results[Number(btn.dataset.weatherChoice)];fetchWeather({name:x.name,admin1:x.admin1||'',latitude:x.latitude,longitude:x.longitude})}));
+ }catch(e){if(el)el.innerHTML='<p class="source-note">Não encontrei essa cidade. Confira a escrita e tente com o estado, por exemplo “Barreiras, BA”.</p>'}
+}
+function searchWeather(ev){ev.preventDefault();const input=document.getElementById('weatherCity');const name=(input&&input.value||'').trim();if(name)weatherCity(name.replace(/,\s*[A-Za-z]{2}$/,''))}
+function weatherByGps(){
+ const el=document.getElementById('weatherResult');
+ if(!navigator.geolocation){if(el)el.innerHTML='<p class="source-note">Este aparelho não liberou localização. Digite o nome da cidade.</p>';return}
+ if(el)el.innerHTML='<p class="source-note">Pedindo sua localização ao aparelho…</p>';
+ navigator.geolocation.getCurrentPosition(pos=>fetchWeather({name:'Sua localização',admin1:'',latitude:pos.coords.latitude,longitude:pos.coords.longitude}),()=>{if(el)el.innerHTML='<p class="source-note">Localização não liberada. Digite o nome da cidade para consultar.</p>'},{timeout:10000,maximumAge:600000});
+}
+function initProducerPanel(){
+ buildTicker();loadQuotesFile();loadDollar();renderQuoteCards();
+ if(document.getElementById('weatherResult')&&!document.getElementById('weatherResult').dataset.loaded){document.getElementById('weatherResult').dataset.loaded='1';fetchWeather(weatherPlace)}
+}
+
 window.addEventListener('hashchange',render);render();
 </script>
 </body></html>
