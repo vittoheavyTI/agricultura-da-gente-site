@@ -38,3 +38,11 @@ reserva), player da rádio reposicionado em card sobre a primeira dobra com
 espaço/URL de incorporação para o player original, e banner Manifesto Agro
 Familiar Brasileiro retirado da lateral cortada e reutilizado inteiro, sem
 corte, logo abaixo da faixa de destaques.
+
+## Players reais — rádio e TV
+Card da primeira dobra com abas Rádio ao vivo / TV ao vivo. Rádio:
+`https://stm1.voxhd.com.br:10190/stream`. TV HLS:
+`https://stmv1.voxtvhd.com.br/fabio1684/fabio1684/playlist.m3u8`
+(HLS nativo onde houver; hls.js carregado sob demanda nos demais navegadores).
+A página da rádio também ganhou o Canal TV. Sem reprodução automática de som:
+o visitante aperta o play.
