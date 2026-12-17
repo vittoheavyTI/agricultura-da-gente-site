@@ -30,3 +30,11 @@ Os quatro vídeos da Início usam o player oficial do Instagram
 (`instagram-media` + `embed.js`) em modo clique-para-assistir: o print é a
 capa de reserva e o vídeo carrega dentro do card, sem levar a pessoa ao
 Instagram. A publicação original continua como link de reserva.
+
+## Atualização 17/12/2026 — primeira dobra enquadrada
+Topo somente com logomarca (sem nome duplicado), primeira dobra em tela cheia
+preparada para vídeo de fundo (Admin → Identidade: URL MP4/WebM e imagem de
+reserva), player da rádio reposicionado em card sobre a primeira dobra com
+espaço/URL de incorporação para o player original, e banner Manifesto Agro
+Familiar Brasileiro retirado da lateral cortada e reutilizado inteiro, sem
+corte, logo abaixo da faixa de destaques.
