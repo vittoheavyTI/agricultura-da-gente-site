@@ -372,6 +372,22 @@ footer a.social-btn:hover{background:#fffdf7;border-color:var(--verde2);box-shad
  footer a.social-btn svg{width:22px;height:22px;flex-basis:22px}
  footer .copyright{padding-top:10px;gap:4px 14px;font-size:11.5px}
 }
+
+/* Agro Agenda Gestor: feed oficial do Instagram */
+.agroagenda-section{background:linear-gradient(180deg,#eef2e2,#fffdf7)}
+.agroagenda-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:clamp(24px,4vw,52px);align-items:start}
+.agroagenda-copy p{color:#5b6557;line-height:1.85}
+.agroagenda-steps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
+.agroagenda-steps article{background:#fffdf7;border:1px solid var(--linha);border-radius:16px;padding:16px}
+.agroagenda-steps b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--verde2);color:#fff;margin-bottom:10px}
+.agroagenda-steps h3{font-size:20px;margin:0 0 6px}.agroagenda-steps p{font-size:14px;line-height:1.65;margin:0}
+.agroagenda-types{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.agroagenda-types span{border:1px solid #a9b39a;border-radius:999px;padding:7px 12px;font-size:12.5px;background:#ffffff88}
+.agroagenda-feed{background:#fff;border:1px solid var(--linha);border-radius:22px;padding:16px;box-shadow:0 24px 60px #42543c1c}
+.agroagenda-feed-head{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-bottom:12px}.agroagenda-feed-head strong{font-family:Georgia,serif;font-size:21px}.agroagenda-feed-head small{display:block;color:#68715f;margin-top:3px}
+.agroagenda-feed .instagram-media{margin:0 auto!important;max-width:100%!important;width:100%!important}
+.agroagenda-feed-fallback{color:#68715f;font-size:13px;line-height:1.7;text-align:center;padding:18px 8px}
+@media(max-width:900px){.agroagenda-layout{grid-template-columns:1fr}.agroagenda-feed{max-width:560px;width:100%;margin:0 auto}}
+@media(max-width:560px){.agroagenda-steps{grid-template-columns:1fr}.agroagenda-feed{padding:10px;border-radius:16px}}
 </style>
 </head>
 <body>
@@ -484,12 +500,37 @@ function shell(active,content){return header(active)+`<main id="conteudo" tabind
 function newsCard(n){return `<article class="card"><figure><a href="#/noticia/${esc(n.slug)}"><img src="${esc(n.image)}" alt="" loading="lazy"></a></figure><div class="info"><span class="tag">${esc(n.category)}</span><h3><a href="#/noticia/${esc(n.slug)}" style="color:inherit;text-decoration:none">${esc(n.title)}</a></h3><p>${esc(n.excerpt)}</p><p>${new Date(n.date+'T12:00:00').toLocaleDateString('pt-BR')} · ${esc(n.author)}</p></div></article>`}
 function producerCard(p){return `<article class="card"><figure><a href="#/produtor/${p.id}"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy"></a></figure><div class="info"><span class="tag">${esc(p.specialty)}</span><h3><a href="#/produtor/${p.id}" style="color:inherit;text-decoration:none">${esc(p.name)}</a></h3><p>${esc(p.place)}</p><p>${esc(p.story)}</p><p><a href="#/produtor/${p.id}" style="color:var(--verde2);font-weight:600">Conhecer a história →</a></p></div></article>`}
 function partnerCard(x){return `<article class="card"><figure><img src="${x[2]}" alt="" loading="lazy"></figure><div class="info"><span class="tag">${x[0]}</span><h3>${x[1]}</h3><p>${x[3]}</p><p class="stock">Fonte: agriculturadagente.com.br</p></div></article>`}
+
+function agroAgendaGestorSection(){return `<section class="section agroagenda-section" id="agro-agenda-gestor" aria-label="Agro Agenda Gestor">
+ <div class="head"><div><p class="mono">Eventos do agro · Feed oficial</p><h2>Agro Agenda <em>Gestor</em></h2></div><p>Para quem organiza feira, dia de campo, curso, palestra, congresso ou encontro da agricultura familiar: acompanhe o feed do @agroagenda e gerencie o evento da inscrição ao certificado.</p></div>
+ <div class="agroagenda-layout">
+  <div class="agroagenda-copy">
+   <p>Universidades, associações, sindicatos, instituições de pesquisa e empresas do agro podem criar a página do evento, receber inscrições on-line, acompanhar participantes em tempo real, fazer check-in por QR Code e emitir certificados validados.</p>
+   <div class="agroagenda-steps">
+    <article><b>1</b><h3>Criar</h3><p>Cadastre as informações do evento.</p></article>
+    <article><b>2</b><h3>Publicar</h3><p>O evento ganha uma página própria para divulgação.</p></article>
+    <article><b>3</b><h3>Receber inscrições</h3><p>Inscrições on-line entram automaticamente na base.</p></article>
+    <article><b>4</b><h3>Gerenciar o público</h3><p>Acompanhe inscritos e presentes em tempo real.</p></article>
+    <article><b>5</b><h3>Check-in</h3><p>Credencial com QR Code enviada por WhatsApp ou e-mail.</p></article>
+    <article><b>6</b><h3>Pós-evento</h3><p>Certificados com validação por QR Code e base de participantes preservada.</p></article>
+   </div>
+   <div class="agroagenda-types" aria-label="Tipos de evento atendidos"><span>Palestras</span><span>Cursos</span><span>Workshops</span><span>Dias de campo</span><span>Semanas acadêmicas</span><span>Simpósios</span><span>Congressos</span><span>Encontros</span><span>Presencial ou on-line</span><span>Gratuito ou pago</span></div>
+   <p><strong>Evento gratuito:</strong> gestão sem custo. <strong>Evento pago:</strong> criação gratuita, com taxa sobre os ingressos vendidos, conforme as condições da plataforma.</p>
+   <div class="cta"><a class="btn" href="https://agroagenda.agr.br/" target="_blank" rel="noopener">Criar ou encontrar evento ↗</a><a class="btn ghost" href="https://www.instagram.com/agroagenda/" target="_blank" rel="noopener">Seguir @agroagenda ↗</a></div>
+  </div>
+  <aside class="agroagenda-feed" aria-label="Publicação do Agro Agenda Gestor no Instagram">
+   <div class="agroagenda-feed-head"><div><strong>Feed do @agroagenda</strong><small>Publicação oficial · AgroAgenda Gestor em 6 passos</small></div><a href="https://www.instagram.com/p/DhDPFN7T12A/" target="_blank" rel="noopener">Abrir ↗</a></div>
+   <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DhDPFN7T12A/" data-instgrm-version="14" style="background:#FFF;border:0;border-radius:3px;box-shadow:0 0 1px 0 rgba(0,0,0,.5),0 1px 10px 0 rgba(0,0,0,.15);margin:0 auto;max-width:540px;min-width:0;padding:0;width:100%"><div class="agroagenda-feed-fallback">Carregando a publicação oficial do Agro Agenda Gestor…<br><a href="https://www.instagram.com/p/DhDPFN7T12A/" target="_blank" rel="noopener">Ler no Instagram ↗</a></div></blockquote>
+   <p class="agroagenda-feed-fallback">Se o Instagram bloquear a incorporação neste navegador, use “Abrir” para ler o feed na publicação original.</p>
+  </aside>
+ </div>
+</section>`}
 function homePage(){setSEO('inicio');const s=DB.settings,news=DB.news.filter(n=>n.active).slice(0,3),prods=DB.producers.filter(p=>p.active).slice(0,3);
  const partners=[['Parceiro do agro','Hub Salvador','https://agriculturadagente.com.br/wp-content/uploads/2026/12/hub-salvador2.webp','Banner publicado na seção Parceiros do agro do agriculturadagente.com.br.'],['Parceiro do agro','N3 Agência de Resultados','https://agriculturadagente.com.br/wp-content/uploads/jet-form-builder/ec6ecdc8e04d45830fd347dd0622d829/2026/11/pub-n3.webp','Banner publicado na seção Parceiros do agro do agriculturadagente.com.br.'],['Parceiro do agro','ABAPA','https://agriculturadagente.com.br/wp-content/uploads/2026/08/pub-abapa.webp','Associação Baiana dos Produtores de Algodão, em evidência no portal.'],['Parceiro do agro','AIBA','https://agriculturadagente.com.br/wp-content/uploads/2026/08/pub-aiba.webp','Associação de Agricultores e Irrigantes da Bahia, em evidência no portal.'],['Apoio institucional','Sicredi','https://agriculturadagente.com.br/wp-content/uploads/2026/11/logo-sicredi.webp','Logomarca publicada na seção Apoio Institucional do portal.'],['Apoio institucional','SENAI Cimatec · Sicoob · BNB · Sebrae',IMG.cerrado,'Instituições ligadas na seção Apoio Institucional do agriculturadagente.com.br.']];
  return shell('inicio',`<section class="hero hero-home"><div class="hero-media" aria-hidden="true"><img src="${esc(s.heroPosterUrl||HERO_BG.poster)}" alt="">${(s.heroVideoUrl||HERO_BG.video)?`<video id="heroBgVideo" autoplay muted defaultmuted loop playsinline webkit-playsinline disablepictureinpicture preload="auto" aria-hidden="true" tabindex="-1" onerror="this.remove()"><source src="${esc(s.heroVideoUrl||HERO_BG.video)}" type="video/mp4"></video>`:''}</div><div class="hero-shade" aria-hidden="true"></div><div class="hero-copy"><p class="mono">Notícias · Rádio · Agricultura familiar</p><h1>${s.heroTitle}</h1><p class="lead">${esc(s.heroText)}</p><div class="cta"><a class="btn" href="#/noticias">Ler as notícias</a><a class="btn ghost" href="#/radio">Programação da rádio</a></div><div class="meta"><span><b>Mais de 35 anos</b>de televisão</span><span><b>Mais de 25 anos</b>comunicando o agro</span><span><b>Fábio Rocha</b>jornalista e CEO</span></div></div></section>
  <div class="strip"><span>Em Destaque</span><span>Canal TV Agricultura da Gente</span><span>Painel do Dia</span><span>Curadoria da Redação</span><span>Parceiros do agro</span></div>
 
- ${tickerHtml()}${producerPanel()}<section class="manifesto-banner" aria-label="Manifesto Agro Familiar Brasileiro"><figure><img src="https://agriculturadagente.com.br/wp-content/uploads/2026/11/Manifesto-Agro-Familiar-Brasileiro-2-1024x379.webp" alt="Manifesto Agro Familiar Brasileiro — Agricultura da Gente" loading="lazy"><figcaption><strong>Familiar, comunitária e sustentável.</strong><span>Da Bahia para o Nordeste. Do Nordeste para o Brasil.</span></figcaption></figure></section>
+ ${tickerHtml()}${producerPanel()}${agroAgendaGestorSection()}<section class="manifesto-banner" aria-label="Manifesto Agro Familiar Brasileiro"><figure><img src="https://agriculturadagente.com.br/wp-content/uploads/2026/11/Manifesto-Agro-Familiar-Brasileiro-2-1024x379.webp" alt="Manifesto Agro Familiar Brasileiro — Agricultura da Gente" loading="lazy"><figcaption><strong>Familiar, comunitária e sustentável.</strong><span>Da Bahia para o Nordeste. Do Nordeste para o Brasil.</span></figcaption></figure></section>
  <section class="section tv-section" aria-label="TV Agricultura da Gente ao vivo"><div class="tv-layout"><div class="tv-copy"><p class="mono">Canal TV · Ao vivo</p><h2>TV Agricultura da Gente, <em>a imagem de quem vive da terra.</em></h2><p>Reportagens, entrevistas e coberturas em campo e em eventos da agricultura familiar, com a comunicação de Fábio Rocha e da equipe da Agricultura da Gente. Assista aqui mesmo, sem sair do site: aperte o play e acompanhe a programação do canal.</p><div class="tv-points"><span>Reportagens</span><span>Entrevistas</span><span>Feiras e eventos</span><span>Histórias do território</span></div><button class="btn" type="button" onclick="startTv('tvPlayerHome','tvStatusHome')">▶ Assistir à TV ao vivo</button></div><div class="tv-stage"><video id="tvPlayerHome" controls playsinline preload="none" aria-label="Canal TV Agricultura da Gente ao vivo"></video><p class="tv-status" id="tvStatusHome"><b>Canal TV Agricultura da Gente</b> · aperte o play para assistir aqui.</p></div></div></section>
  <section class="section"><div class="head"><div><p class="mono">Notícias</p><h2>Do campo para <em>você</em></h2></div><p>Colheita, cultura, agenda, políticas públicas e histórias de quem faz o alimento chegar à mesa. Manchetes reais publicadas no agriculturadagente.com.br.</p></div><div class="grid three">${news.map(newsCard).join('')}</div><div class="cta"><a class="btn ghost" href="#/noticias">Ver todas as notícias</a></div></section>
  <section class="section alt"><div class="story"><img src="${IMG.cerrado}" alt="Paisagem do Cerrado"><div><p class="mono">Quem somos</p><p class="big">Somos um <em>hub de desenvolvimento</em> para a agricultura familiar.</p><p>Portal, rádio, podcasts, documentários, encontros e formação são instrumentos. O fim é gerar oportunidade, renda e reconhecimento para o agricultor familiar, sua família e sua comunidade — com atenção especial a mulheres e jovens. À frente, Fábio Rocha: jornalista e gestor de comunicação e mídias, com mais de 30 anos transformando informação em conexão.</p><div class="numbers"><span><b>Escutar</b>comunicar · conectar</span><span><b>Encontrar</b>articular parceiros</span><span><b>Acompanhar</b>até a oportunidade chegar</span></div></div></div></section>
@@ -632,7 +673,7 @@ function initPartnerCarousel(){const v=document.getElementById('partnerCarousel'
  if(!reduced)partnerTimer=setInterval(()=>{if(!paused&&!dragging&&!document.hidden&&document.body.contains(v))partnerSlide(1)},3500)}
 function render(){try{applyIdentity();const raw=(location.hash||'#/').replace(/^#\/?/,'');const [path,param]=raw.split('/');let html;
  if(!path)html=homePage();else if(path==='radio')html=radioPage();else if(path==='noticias')html=newsPage();else if(path==='noticia')html=newsDetail(param);else if(path==='produtores')html=producersPage();else if(path==='produtor')html=producerDetail(param);else if(path==='sobre')html=aboutPage();else if(path==='contato')html=contactPage();else if(['privacidade','termos'].includes(path))html=infoPage(path);else if(path==='entrar'||path==='cadastro')html=accountPage();else if(path==='minha-pagina')html=myPage();else if(path==='admin')html=adminPage();else html=notFound();
- document.getElementById('app').innerHTML=html;window.scrollTo({top:0,behavior:'instant'});initHeroVideo();initPartnerCarousel();initProducerPanel();}catch(e){try{DB=seed(defaultData());document.getElementById('app').innerHTML=homePage();initHeroVideo();initPartnerCarousel()}catch(e2){document.getElementById('app').innerHTML='<main style="max-width:760px;margin:12vh auto;padding:24px"><h1>Agricultura da Gente</h1><p>Não foi possível carregar a prévia neste navegador. Tente recarregar a página.</p></main>'}}}
+ document.getElementById('app').innerHTML=html;window.scrollTo({top:0,behavior:'instant'});initHeroVideo();initPartnerCarousel();initProducerPanel();initAgroAgendaFeed();}catch(e){try{DB=seed(defaultData());document.getElementById('app').innerHTML=homePage();initHeroVideo();initPartnerCarousel()}catch(e2){document.getElementById('app').innerHTML='<main style="max-width:760px;margin:12vh auto;padding:24px"><h1>Agricultura da Gente</h1><p>Não foi possível carregar a prévia neste navegador. Tente recarregar a página.</p></main>'}}}
 
 let instagramEmbedScript=null;
 function loadInstagramEmbed(trigger){
@@ -649,6 +690,17 @@ function loadInstagramEmbed(trigger){
   instagramEmbedScript.onload=process;instagramEmbedScript.onerror=fallback;document.body.appendChild(instagramEmbedScript);
  }else{instagramEmbedScript.addEventListener('load',process,{once:true});instagramEmbedScript.addEventListener('error',fallback,{once:true})}
  setTimeout(fallback,10000);
+}
+
+
+function initAgroAgendaFeed(){
+ const feed=document.querySelector('#agro-agenda-gestor .instagram-media');if(!feed)return;
+ const process=()=>{try{window.instgrm&&window.instgrm.Embeds&&window.instgrm.Embeds.process()}catch(e){}};
+ if(window.instgrm&&window.instgrm.Embeds){process();return}
+ if(!instagramEmbedScript){
+  instagramEmbedScript=document.createElement('script');instagramEmbedScript.async=true;instagramEmbedScript.src='https://www.instagram.com/embed.js';
+  instagramEmbedScript.onload=process;document.body.appendChild(instagramEmbedScript);
+ }else{instagramEmbedScript.addEventListener('load',process,{once:true})}
 }
 
 /* ===== Painel do produtor: ticker, cotações e meteorologia =====
