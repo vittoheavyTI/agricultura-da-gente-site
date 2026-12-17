@@ -50,3 +50,8 @@ o visitante aperta o play.
 ## Vídeo de fundo da primeira dobra
 Vídeo otimizado embutido no arquivo único (10s, sem áudio, autoplay mudo em loop) com poster embutido como imagem de reserva/mobile e para
 `prefers-reduced-motion`.
+
+## Quem faz parte da rede — carrossel
+Parceiros em uma linha só, com setas, arrastar, avanço automático suave a
+cada 3,5s e pausa ao passar o mouse, focar ou tocar. Sem avanço automático
+com `prefers-reduced-motion`.
