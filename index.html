@@ -432,6 +432,87 @@ footer{border-top:2px solid var(--mostarda-suave)}
  .mobile-nav a.active .mobile-avatar{background:#fffdf7;color:var(--verde2)}
 }
 @media(max-width:360px){.mobile-nav a{font-size:9.5px}.mobile-nav a svg{width:21px;height:21px;flex-basis:21px}}
+
+/* Mostarda reforçada: visível e elegante, sem poluir (pedido 17/12) */
+:root{--mostarda:#d2a016;--mostarda-viva:#e3b83b;--mostarda-escura:#7d5c0d;--mostarda-suave:#eecf7d;--mostarda-fundo:#f8ebc3}
+::selection{background:var(--mostarda-viva);color:#2e2a12}
+:focus-visible{outline-color:var(--mostarda)}
+/* Barra superior e menu */
+.topbar{border-bottom:3px solid var(--mostarda)}
+nav.main{border-color:var(--mostarda-suave)}
+nav.main a:hover{background:var(--mostarda-fundo);color:var(--mostarda-escura)}
+nav.main a.active{background:var(--verde2);color:#fff;box-shadow:inset 0 -4px 0 var(--mostarda-viva)}
+.top-date b{color:var(--mostarda-escura)}
+.top-player{border-color:var(--mostarda-suave)}
+.play{background:linear-gradient(145deg,var(--mostarda-viva),var(--mostarda));color:#2e2a12;box-shadow:0 6px 16px #d2a01655}
+.play:hover{background:linear-gradient(145deg,#edc34f,var(--mostarda-viva))}
+.top-radio .eq i{background:var(--mostarda)}
+/* Botões: principal em mostarda, secundário com contorno mostarda */
+.btn:not(.ghost):not(.danger):not(.clay){background:linear-gradient(145deg,var(--mostarda-viva),var(--mostarda));border-color:var(--mostarda);color:#2e2a12;font-weight:700;box-shadow:0 10px 24px #d2a01640,inset 0 -3px 0 #7d5c0d66}
+.btn:not(.ghost):not(.danger):not(.clay):hover{background:linear-gradient(145deg,#edc34f,#dcae26)}
+.btn.ghost{border:2px solid var(--mostarda);color:var(--mostarda-escura);font-weight:700;background:#fffdf766}
+.btn.ghost:hover{background:var(--mostarda-fundo);border-color:var(--mostarda-escura);color:var(--mostarda-escura)}
+.btn.clay{box-shadow:inset 0 -4px 0 var(--mostarda-viva)}
+.account-btn,nav.main .account-btn{background:linear-gradient(145deg,var(--mostarda-viva),var(--mostarda));border-color:var(--mostarda);color:#2e2a12;box-shadow:0 8px 20px #d2a01645}
+.account-btn:hover,.account-btn.active{background:var(--verde2);border-color:var(--verde2);color:#fff}
+/* Títulos e rótulos de seção */
+.mono{color:var(--mostarda-escura);font-weight:700}
+.head .mono:before,.hero-copy .mono:before,.section .mono:before{width:40px;height:4px;background:linear-gradient(90deg,var(--mostarda),var(--mostarda-viva));margin-right:12px}
+.hero-copy .mono,.tv-section .mono,.profile-hero .mono{color:#f3d98b}
+h1 em,h2 em{background:linear-gradient(transparent 68%,#eecf7d99 68%);padding-inline:3px}
+.head h2 em,.section h2 em{color:#966f10}
+.hero-copy h1 em,.tv-section h2 em,.profile-hero h1 em{color:#f0d27a;background:linear-gradient(transparent 82%,#d2a01688 82%)}
+.meta{border-top:2px solid var(--mostarda)}
+.hero-copy .meta{border-top-color:var(--mostarda-viva)}
+/* Faixa de destaques */
+.strip{background:linear-gradient(90deg,var(--mostarda-fundo),#fffdf766,var(--mostarda-fundo));border-block:2px solid var(--mostarda)}
+.strip span:first-child{color:var(--mostarda-escura)}
+/* Ticker */
+.producer-ticker{border-bottom:4px solid var(--mostarda)}
+.ticker-label{background:linear-gradient(145deg,var(--mostarda-viva),var(--mostarda));color:#2e2a12}
+.ticker-label i{background:#2e2a12}
+.ticker-item b{color:#f3cf5f}
+.ticker-sep{color:var(--mostarda-viva);font-size:15px}
+.ticker-item:hover{color:#f8ebc3}
+/* Cards e etiquetas */
+.tag{border:1.5px solid var(--mostarda);background:var(--mostarda-fundo);color:var(--mostarda-escura);font-weight:700}
+.card figure{border-bottom:5px solid var(--mostarda)}
+.card .info{border-bottom:2px solid var(--mostarda-suave)}
+.card:hover h3{text-decoration-color:var(--mostarda);text-decoration-thickness:3px}
+.card a{color:var(--mostarda-escura);font-weight:700}
+.producer-card,.job-card,.facts article,.agroagenda-steps article,.account-card{border-top:4px solid var(--mostarda)}
+.quote-card{border-top:3px solid var(--mostarda-viva)}
+.quote-card small{color:var(--mostarda-escura);font-weight:700}
+.producer-links a{border-left:4px solid var(--mostarda)}
+.producer-links a:hover{background:var(--mostarda-fundo)}
+.agroagenda-steps b{background:linear-gradient(145deg,var(--mostarda-viva),var(--mostarda));color:#2e2a12}
+.facts b{color:var(--mostarda-escura)}
+/* Filtros e chips */
+.filters button,.jobs-filters button,.weather-actions button,.city-choice{border-color:var(--mostarda)}
+.filters button:hover,.jobs-filters button:hover,.weather-actions button:hover,.city-choice:hover{background:var(--mostarda-fundo);color:var(--mostarda-escura)}
+.filters button.active,.jobs-filters button.active{background:linear-gradient(145deg,var(--mostarda-viva),var(--mostarda));border-color:var(--mostarda);color:#2e2a12;font-weight:700}
+.interest-grid label:has(input:checked){background:var(--mostarda-fundo);border-color:var(--mostarda);color:var(--mostarda-escura);font-weight:700}
+.interest-grid input{accent-color:var(--mostarda)}
+.tv-points span{border-color:var(--mostarda-suave);background:#d2a01626}
+.tv-stage{border:2px solid var(--mostarda)}
+.partner-nav button{border-color:var(--mostarda);color:var(--mostarda-escura)}
+.partner-nav button:hover{background:linear-gradient(145deg,var(--mostarda-viva),var(--mostarda));border-color:var(--mostarda);color:#2e2a12;box-shadow:none}
+/* Linha do tempo, formulários e rodapé */
+.timeline{border-left-color:var(--mostarda-suave)}
+.timeline article:before{background:var(--mostarda-viva);border-color:var(--mostarda-escura)}
+.timeline time{color:var(--mostarda-escura)}
+input:focus,select:focus,textarea:focus{border-color:var(--mostarda);box-shadow:0 0 0 3px #eecf7d88;outline:none}
+footer{border-top:5px solid var(--mostarda)}
+footer h3{text-decoration:underline;text-decoration-color:var(--mostarda);text-decoration-thickness:3px;text-underline-offset:6px}
+footer a.social-btn{border-color:var(--mostarda-suave)}
+footer a.social-btn:hover{border-color:var(--mostarda);box-shadow:0 10px 22px #d2a01640}
+/* Menu suspenso do smartphone */
+@media(max-width:760px){
+ .mobile-nav{border:1.5px solid var(--mostarda-suave)}
+ .mobile-nav a.active{background:linear-gradient(145deg,var(--mostarda-viva),var(--mostarda));color:#2e2a12;font-weight:700;box-shadow:0 8px 18px #d2a01655}
+ .mobile-nav a.active .mobile-avatar{background:#2e2a12;color:var(--mostarda-viva)}
+ .mobile-nav .mobile-avatar{box-shadow:0 0 0 2.5px var(--mostarda)}
+}
 </style>
 </head>
 <body>

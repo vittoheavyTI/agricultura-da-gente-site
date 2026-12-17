@@ -136,3 +136,13 @@ Perfil mostra as iniciais da pessoa. Só aparece em telas de até 760px, onde
 substitui o botão Menu do topo.
 No smartphone a barra superior não é fixa (rola com a página); só o menu
 inferior fica fixo.
+
+## Mostarda reforçada
+A pedido do Jordão (17/12/2026, "coloque mais mostarda, quase não tem"), a
+tonalidade mostarda ficou visível e elegante sem poluir: botões principais,
+Entrar/Cadastrar, play da rádio e item ativo do menu suspenso do smartphone em
+mostarda com texto escuro; filetes de seção, destaques dos títulos, linha da
+barra superior, faixa de destaques e rodapé em mostarda; ticker com rótulo
+mostarda e destaques dourados; cards com base mostarda na imagem, etiquetas em
+fundo mostarda claro e topo mostarda nos cards do painel/vagas/fatos. Verde e
+areia seguem dominantes; layout inalterado.
