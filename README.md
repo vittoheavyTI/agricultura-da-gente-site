@@ -46,3 +46,7 @@ Card da primeira dobra com abas Rádio ao vivo / TV ao vivo. Rádio:
 (HLS nativo onde houver; hls.js carregado sob demanda nos demais navegadores).
 A página da rádio também ganhou o Canal TV. Sem reprodução automática de som:
 o visitante aperta o play.
+
+## Vídeo de fundo da primeira dobra
+Vídeo otimizado embutido no arquivo único (10s, sem áudio, autoplay mudo em loop) com poster embutido como imagem de reserva/mobile e para
+`prefers-reduced-motion`.
