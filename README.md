@@ -119,3 +119,10 @@ Rodapé em verde-sálvia suave, diferenciado do restante da página sem cor
 forte, com botões das redes sociais oficiais configuradas: Instagram,
 Facebook e WhatsApp. O botão de YouTube só aparece se uma URL oficial for
 configurada no painel — nenhuma foi confirmada até 17/12/2026.
+
+## Pitadas de mostarda
+Detalhes sutis em mostarda (`#c2941f`) para diferenciar sem poluir: filete
+antes dos rótulos de seção, destaque suave sob os itálicos dos títulos,
+base dos botões primários e do item ativo do menu, linha superior da faixa
+de destaques e do rodapé, etiquetas, linha dos cards e o ticker (rótulo,
+separadores e destaques). Verde e areia seguem dominantes.
