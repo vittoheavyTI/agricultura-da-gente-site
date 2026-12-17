@@ -103,3 +103,11 @@ nome, perfil, cidade/UF, região, culturas e interesses ficam salvos apenas
 no `localStorage` do navegador. `#/minha-pagina` mostra saudação, chips de
 interesse, notícias priorizadas por região/culturas/temas, clima da cidade,
 cotações e atalhos. Login seguro e cadastro real dependem de backend futuro.
+
+## Vagas de emprego da região (prévia estética)
+Na página personalizada, seção “Vagas perto de [cidade]” com filtros por
+área (campo, agroindústria, comércio, temporárias) e cartões de exemplo
+claramente marcados como prévia. Fonte real futura: SINE / Portal Emprega
+Brasil, sempre atualizada e filtrada pela cidade/região do perfil; por ora
+o botão leva ao portal oficial e nenhuma vaga de exemplo é apresentada como
+aberta.

@@ -302,6 +302,15 @@ body{padding-top:0!important}
  .producer-ticker{height:42px}.ticker-label{padding-inline:10px}.ticker-label span{display:inline}
 }
 @media(prefers-reduced-motion:reduce){.ticker-track{animation-duration:110s!important}}
+
+/* Vagas de emprego da região — prévia estética, fonte real futura */
+.jobs-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.jobs-filters button{border:1px solid #8b977f;background:#fff;color:var(--verde2);border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:700}
+.jobs-filters button.active{background:var(--verde2);color:#fff}
+.job-card{background:var(--branco);border:1px solid var(--linha);border-radius:20px;padding:20px;box-shadow:0 14px 36px #42543c14}
+.job-card h3{font-size:22px;line-height:1.15}.job-card p{color:#5b6557;font-size:13.5px}
+.job-meta{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0}.job-meta span{border:1px solid var(--linha);border-radius:999px;padding:5px 10px;font-size:11.5px;background:var(--papel)}
+.job-card .source-note{margin-top:12px}
 </style>
 </head>
 <body>
@@ -700,7 +709,7 @@ function initProducerPanel(){
 
 
 /* ===== Área personalizada: prévia estética local, sem backend e sem senha ===== */
-const PROFILE_INTERESTS=['Notícias da minha região','Agricultura familiar','Cotações e preços','Clima e chuva','Feiras e editais','Rádio e TV','Histórias de produtores','Cacau','Pecuária','Grãos','Hortaliças','Frutas','Agroecologia e bioinsumos'];
+const PROFILE_INTERESTS=['Notícias da minha região','Agricultura familiar','Cotações e preços','Clima e chuva','Feiras e editais','Rádio e TV','Histórias de produtores','Vagas de emprego','Cacau','Pecuária','Grãos','Hortaliças','Frutas','Agroecologia e bioinsumos'];
 function getProfile(){try{const p=JSON.parse(storage.get(PROFILE_KEY)||'null');return p&&typeof p==='object'&&p.name?p:null}catch(e){return null}}
 function accountButton(active=''){const p=getProfile();if(p)return `<a class="account-btn ${active==='minha-pagina'?'active':''}" href="#/minha-pagina" aria-label="Abrir minha página personalizada"><span class="long">Minha página · ${esc(String(p.name).split(' ')[0])}</span><span class="short">Minha página</span></a>`;return `<a class="account-btn ${active==='entrar'?'active':''}" href="#/entrar"><span class="long">Entrar / Cadastrar</span><span class="short">Entrar</span></a>`}
 function tickerHtml(){return `<div class="producer-ticker" aria-label="Notícias e cotações para o produtor"><div class="ticker-label"><i aria-hidden="true"></i><span>Do campo</span></div><div class="ticker-viewport"><div class="ticker-track" id="tickerTrack"><span class="ticker-item">Carregando notícias e cotações…</span></div></div></div>`}
@@ -736,10 +745,25 @@ function myPage(){const p=getProfile();if(!p)return accountPage();setSEO('inicio
  return shell('minha-pagina',`<section class="section profile-hero"><p class="mono">Minha página · ${esc(p.city)}/${esc(p.uf)}${p.region?' · '+esc(p.region):''}</p><h1>Olá, ${esc(first)}. <em>Seu campo, suas notícias.</em></h1><p class="lead">${esc(p.profileType)}${p.crops?' · produz/vende: '+esc(p.crops):''}. Acompanhamento: ${esc(p.frequency||'Todo dia de manhã').toLowerCase()}.</p><div class="profile-chips">${(p.interests||[]).map(i=>`<span>${esc(i)}</span>`).join('')||'<span>Notícias da agricultura familiar</span>'}</div><div class="profile-actions"><a class="btn" href="#/entrar">Editar meu perfil</a><a class="btn ghost" href="#/radio" style="color:#fff;border-color:#ffffffb8">Ouvir a rádio</a><a class="btn ghost" href="#/noticias" style="color:#fff;border-color:#ffffffb8">Todas as notícias</a></div></section>
  ${tickerHtml()}
  <section class="section"><div class="head"><div><p class="mono">Para você</p><h2>Notícias escolhidas <em>para o seu perfil</em></h2></div><p>Priorizamos ${esc(p.city)}${p.region?', '+esc(p.region):''}, suas culturas e os temas que você marcou. Nesta prévia, a escolha é feita no seu navegador a partir das notícias publicadas.</p></div><div class="grid three">${ranked.map(x=>newsCard(x.n).replace('</article>',(x.hits.length?`<p class="match-note" style="padding:0 3px">Combina com: ${esc(x.hits.slice(0,3).join(' · '))}</p>`:'')+'</article>')).join('')}</div></section>
+ ${jobsSection(p)}
  <section class="section alt"><div class="producer-grid">
   <article class="producer-card"><p class="mono">Clima da sua cidade</p><h3>Vai chover em ${esc(p.city)}?</h3><form class="weather-form" onsubmit="searchWeather(event)"><label for="weatherCity" style="position:absolute;left:-9999px">Cidade</label><input id="weatherCity" name="cidade" value="${esc(p.city)}" autocomplete="address-level2"><button class="btn" type="submit">Consultar</button></form><div class="weather-actions"><button type="button" onclick="weatherByGps()">Usar minha localização</button><a class="city-choice" style="text-decoration:none" href="https://avisos.inmet.gov.br" target="_blank" rel="noopener">Avisos do INMET</a></div><div id="weatherResult" aria-live="polite"><p class="source-note">Carregando previsão de ${esc(p.city)}/${esc(p.uf)}…</p></div><p class="source-note">Previsão: Open-Meteo. Aviso oficial: INMET. Emergência: Defesa Civil 199.</p></article>
   <article class="producer-card"><p class="mono">Preço e oportunidade</p><h3>Cotações para negociar</h3><div class="quote-grid" id="quoteCards">${quoteCardsHtml()}</div><p class="source-note" id="quoteSourceNote"></p><div class="producer-links"><a href="https://www.gov.br/mda/pt-br/noticias" target="_blank" rel="noopener"><b>Feiras, editais e Pronaf · MDA</b><span>Políticas para a agricultura familiar</span></a><a href="#/produtores"><b>Histórias de quem produz</b><span>Gente do território e da rede</span></a><a href="#/radio"><b>Rádio e TV ao vivo</b><span>Programação da Agricultura da Gente</span></a><a href="#/contato"><b>Conte sua notícia</b><span>Preço, chuva e feira da sua comunidade</span></a></div></article>
  </div></section>`)}
+
+
+function jobsSection(p){const place=esc(p.city)+'/'+esc(p.uf)+(p.region?' · '+esc(p.region):'');
+ const jobs=[
+  ['campo','Operador(a) de máquinas agrícolas','Preparo de solo, plantio e colheita em propriedade da região.','Tempo integral','Experiência com trator'],
+  ['agroindustria','Auxiliar de produção agroindustrial','Beneficiamento, seleção e embalagem de produtos da agricultura familiar.','Tempo integral','Ensino fundamental'],
+  ['campo','Técnico(a) agropecuário(a)','Acompanhamento de produtores, irrigação e boas práticas no campo.','Tempo integral','Formação técnica'],
+  ['comercio','Atendente de feira e empório','Atendimento ao público, organização de banca e venda de produtos locais.','Meio período','Comunicação com clientes'],
+  ['temporaria','Trabalhador(a) de colheita — safra','Colheita e pós-colheita durante o período de safra da região.','Temporária','Disponibilidade imediata'],
+  ['comercio','Vendedor(a) de insumos e ração','Atendimento a produtores e apoio em loja agropecuária local.','Tempo integral','Conhecimento do campo']];
+ return `<section class="section" id="vagas-regiao" aria-label="Vagas de emprego da região"><div class="head"><div><p class="mono">Trabalho na região</p><h2>Vagas perto de <em>${esc(p.city)}</em></h2></div><p>Oportunidades filtradas para ${place}. <strong>Prévia estética:</strong> os cartões abaixo são exemplos de como a seção vai aparecer; na versão real, as vagas virão de fonte oficial sempre atualizada (SINE / Portal Emprega Brasil) e filtradas pela sua região.</p></div>
+ <div class="jobs-filters" role="group" aria-label="Filtrar vagas por área">${[['todas','Todas'],['campo','Campo'],['agroindustria','Agroindústria'],['comercio','Comércio'],['temporaria','Temporárias']].map((f,i)=>`<button type="button" class="${i===0?'active':''}" onclick="filterJobs(this,'${f[0]}')">${f[1]}</button>`).join('')}</div>
+ <div class="grid three" id="jobsGrid">${jobs.map(j=>`<article class="job-card" data-job-cat="${j[0]}"><span class="tag">Exemplo da prévia</span><h3>${j[1]}</h3><p>${j[2]}</p><div class="job-meta"><span>${place}</span><span>${j[3]}</span><span>${j[4]}</span></div><a class="btn small ghost" href="https://empregabrasil.mte.gov.br/" target="_blank" rel="noopener">Ver vagas reais no Emprega Brasil</a><p class="source-note">Fonte futura: SINE / Portal Emprega Brasil, com atualização e filtro por cidade/região. Não é uma vaga aberta nesta prévia.</p></article>`).join('')}</div></section>`}
+function filterJobs(btn,cat){document.querySelectorAll('.jobs-filters button').forEach(b=>b.classList.toggle('active',b===btn));document.querySelectorAll('#jobsGrid .job-card').forEach(c=>{c.style.display=(cat==='todas'||c.dataset.jobCat===cat)?'':'none'})}
 
 window.addEventListener('hashchange',render);render();
 </script>
