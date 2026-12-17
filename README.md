@@ -89,3 +89,17 @@ CEPEA — confirmar antes de monetizar o portal.
 Layout compacto para notebook: topo e hero cabendo na primeira tela sem
 corte, seções com menos respiro, cards de notícias mais baixos, banner
 limitado em largura/altura e TV menor, mantendo o enquadramento geral.
+
+## Ticker reposicionado, data no topo e página personalizada (prévia)
+O ticker de notícias/cotações saiu do topo fixo: agora é uma faixa larga
+automática (sem barra de rolagem manual) logo abaixo da faixa de destaques
+e antes do Painel do produtor, também presente na página personalizada.
+A barra superior ganhou a data do dia no espaço entre a rádio e o menu, o
+hero foi compactado/centralizado para reduzir o vazio no notebook e entrou
+o botão **Entrar / Cadastrar**.
+
+`#/entrar` é somente estética demonstrativa, sem backend e sem senha real:
+nome, perfil, cidade/UF, região, culturas e interesses ficam salvos apenas
+no `localStorage` do navegador. `#/minha-pagina` mostra saudação, chips de
+interesse, notícias priorizadas por região/culturas/temas, clima da cidade,
+cotações e atalhos. Login seguro e cadastro real dependem de backend futuro.
