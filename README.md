@@ -126,3 +126,13 @@ antes dos rótulos de seção, destaque suave sob os itálicos dos títulos,
 base dos botões primários e do item ativo do menu, linha superior da faixa
 de destaques e do rodapé, etiquetas, linha dos cards e o ticker (rótulo,
 separadores e destaques). Verde e areia seguem dominantes.
+
+## Menu suspenso do smartphone
+Barra flutuante inferior estilo Instagram, adaptada em CSS próprio (sem
+Tailwind/CDN e sem avatar externo): Início, Notícias, Rádio/TV, Histórias e
+Perfil/Entrar, em verde/areia com detalhe mostarda, respeitando a safe-area
+do aparelho. O item ativo vem da rota atual; com perfil local salvo, o botão
+Perfil mostra as iniciais da pessoa. Só aparece em telas de até 760px, onde
+substitui o botão Menu do topo.
+No smartphone a barra superior não é fixa (rola com a página); só o menu
+inferior fica fixo.
