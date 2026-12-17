@@ -613,6 +613,44 @@ footer a.social-btn:hover{border-color:var(--argila);box-shadow:0 10px 22px #9a5
  .mobile-nav a.active .mobile-avatar{background:#fffdf7;color:var(--verde2)}
  .mobile-nav .mobile-avatar{background:var(--verde);color:#fff;box-shadow:0 0 0 2.5px var(--mostarda)}
 }
+
+/* Banner de abertura — principais eventos do agro */
+.events-open{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:18px;background:#1e2b1f99;backdrop-filter:blur(5px);opacity:0;pointer-events:none;transition:opacity .28s ease}
+.events-open.show{opacity:1;pointer-events:auto}
+.events-card{position:relative;width:min(980px,100%);max-height:calc(100dvh - 36px);overflow:hidden;border-radius:26px;background:var(--papel);box-shadow:0 28px 80px #0008;border:1px solid #ffffff55;transform:translateY(14px) scale(.985);transition:transform .32s ease}
+.events-open.show .events-card{transform:none}
+.events-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px 12px;background:linear-gradient(90deg,var(--verde2),#5d7052);color:#fff}
+.events-head small{display:block;letter-spacing:.18em;text-transform:uppercase;font-size:10px;color:#f2d98c;font-weight:700}
+.events-head strong{font-family:Georgia,serif;font-size:clamp(20px,3vw,30px);line-height:1.05}
+.events-close{flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:1px solid #ffffff66;background:#ffffff1f;color:#fff;font-size:24px;line-height:1}
+.events-close:hover{background:var(--argila)}
+.events-viewport{overflow:hidden;touch-action:pan-y;cursor:grab}
+.events-viewport:active{cursor:grabbing}
+.events-track{display:flex;transition:transform .55s cubic-bezier(.22,.8,.24,1)}
+.event-slide{position:relative;flex:0 0 100%;min-height:min(520px,62dvh);display:flex;align-items:flex-end;color:#fff;isolation:isolate;background:#42543c}
+.event-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.event-slide:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#172416e8 0%,#172416b8 48%,#17241622 100%),linear-gradient(0deg,#172416cc,transparent 55%)}
+.event-copy{padding:clamp(24px,5vw,54px);max-width:680px}
+.event-kicker{display:inline-flex;padding:6px 11px;border-radius:999px;background:#c2941f;color:#2e2410;font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.event-copy h2{font-family:Georgia,serif;font-size:clamp(38px,7vw,72px);line-height:.95;margin:16px 0 12px;text-wrap:balance}
+.event-date{font-size:clamp(18px,3vw,27px);font-weight:800;color:#f2d98c}
+.event-place{font-size:16px;margin-top:4px}
+.event-copy p{max-width:560px;margin:14px 0 20px;color:#fffdf7e8}
+.event-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.event-actions a{display:inline-flex;padding:11px 17px;border-radius:999px;background:#fffdf7;color:var(--verde2);font-weight:800;text-decoration:none;border-bottom:3px solid #c2941f}
+.event-source{font-size:12px;color:#ffffffcc}
+.events-nav{position:absolute;top:50%;z-index:3;width:46px;height:46px;border-radius:50%;border:1px solid #ffffff88;background:#243423cc;color:#fff;font-size:28px;line-height:1;transform:translateY(-50%)}
+.events-prev{left:14px}.events-next{right:14px}
+.events-nav:hover{background:var(--argila)}
+.events-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 18px;background:var(--papel)}
+.events-dots{display:flex;gap:8px}
+.events-dot{width:10px;height:10px;padding:0;border:0;border-radius:999px;background:#b9ad94;transition:.25s}
+.events-dot.active{width:30px;background:var(--argila);box-shadow:inset 0 0 0 2px #c2941f}
+.events-progress{flex:1;height:4px;border-radius:99px;background:#ddd2ba;overflow:hidden}
+.events-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--argila),#c2941f)}
+.events-skip{border:0;background:transparent;color:var(--verde2);font-weight:800;padding:8px 2px}
+@media(max-width:760px){.events-open{padding:10px;align-items:end}.events-card{border-radius:22px;max-height:calc(100dvh - 20px)}.events-head{padding:12px 14px}.event-slide{min-height:min(560px,68dvh)}.event-slide:before{background:linear-gradient(0deg,#172416f2 0%,#172416b8 55%,#17241633 100%)}.event-copy{padding:24px 20px 30px}.events-nav{width:40px;height:40px;top:auto;bottom:92px;transform:none}.events-prev{left:10px}.events-next{right:10px}.events-foot{padding:10px 14px calc(10px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){.events-open,.events-card,.events-track{transition:none}}
 </style>
 </head>
 <body>
@@ -1152,6 +1190,46 @@ function jobsSection(p){const place=esc(p.city)+'/'+esc(p.uf)+(p.region?' · '+e
  <div class="grid three" id="jobsGrid">${jobs.map(j=>`<article class="job-card" data-job-cat="${j[0]}"><span class="tag">Exemplo da prévia</span><h3>${j[1]}</h3><p>${j[2]}</p><div class="job-meta"><span>${place}</span><span>${j[3]}</span><span>${j[4]}</span></div><a class="btn small ghost" href="https://empregabrasil.mte.gov.br/" target="_blank" rel="noopener">Ver vagas reais no Emprega Brasil</a><p class="source-note">Fonte futura: SINE / Portal Emprega Brasil, com atualização e filtro por cidade/região. Não é uma vaga aberta nesta prévia.</p></article>`).join('')}</div></section>`}
 function filterJobs(btn,cat){document.querySelectorAll('.jobs-filters button').forEach(b=>b.classList.toggle('active',b===btn));document.querySelectorAll('#jobsGrid .job-card').forEach(c=>{c.style.display=(cat==='todas'||c.dataset.jobCat===cat)?'':'none'})}
 
-window.addEventListener('hashchange',render);render();
+
+/* Banner de abertura: principais eventos oficiais do agro e da agricultura familiar */
+const OPENING_EVENTS=[
+ {tag:'Agricultura familiar',name:'Expoagro Afubra 2027',date:'22 a 25 de março de 2027',place:'Rio Pardo · RS',text:'25ª edição, com Pavilhão da Agricultura Familiar e agroindústrias dos três estados do Sul.',img:IMG.cesta,url:'https://www.sdr.rs.gov.br/expoagro-afubra-2027-abre-inscricoes-para-o-pavilhao-da-agricultura-familiar',source:'Fonte oficial: Secretaria de Desenvolvimento Rural do RS'},
+ {tag:'Agronegócio',name:'Show Rural Coopavel 2027',date:'1º a 5 de fevereiro de 2027',place:'Cascavel · PR',text:'39ª edição de uma das principais vitrines de tecnologia agropecuária do Brasil.',img:IMG.cerrado,url:'https://paranacooperativo.coop.br/noticias-geral/primeiros-estandes-do-show-rural-2027-comecam-a-ganhar-forma',source:'Fonte: Paraná Cooperativo / Coopavel'},
+ {tag:'Tecnologia no campo',name:'Tecnoshow COMIGO 2027',date:'5 a 9 de abril de 2027',place:'Rio Verde · GO',text:'Máquinas, plots, pecuária, palestras e tecnologias para produtores de todos os portes.',img:IMG.hero,url:'https://tecnoshowcomigo.com.br/midia-details.php?id=156',source:'Fonte oficial: Tecnoshow COMIGO'},
+ {tag:'Tecnologia agrícola',name:'Agrishow 2027',date:'26 a 30 de abril de 2027',place:'Ribeirão Preto · SP',text:'Principal feira de tecnologia agrícola do Brasil, reunindo inovação, equipamentos e profissionais do agro.',img:IMG.mel,url:'https://www.agrishow.com.br/visitar/perguntas-frequentes/',source:'Fonte oficial: Agrishow'},
+ {tag:'Oeste da Bahia',name:'Bahia Farm Show 2027',date:'7 a 12 de junho de 2027',place:'Luís Eduardo Magalhães · BA',text:'21ª edição da grande feira de tecnologia agrícola e negócios do Norte e Nordeste.',img:IMG.queijo,url:'https://bahiafarmshow.com.br/duvidas/',source:'Fonte oficial: Bahia Farm Show'}
+];
+function openingEventsBanner(){
+ if(sessionStorage.getItem('ag-eventos-abertura-v1'))return;
+ const wrap=document.createElement('div');wrap.className='events-open';wrap.setAttribute('role','dialog');wrap.setAttribute('aria-modal','true');wrap.setAttribute('aria-label','Principais eventos do agronegócio e da agricultura familiar');
+ wrap.innerHTML=`<div class="events-card">
+  <div class="events-head"><div><small>Agenda do campo · 2027</small><strong>Principais eventos do agro</strong></div><button class="events-close" type="button" aria-label="Fechar banner de eventos">×</button></div>
+  <div class="events-viewport"><div class="events-track">${OPENING_EVENTS.map(e=>`<article class="event-slide"><img src="${e.img}" alt=""><div class="event-copy"><span class="event-kicker">${e.tag}</span><h2>${e.name}</h2><div class="event-date">${e.date}</div><div class="event-place">${e.place}</div><p>${e.text}</p><div class="event-actions"><a href="${e.url}" target="_blank" rel="noopener">Ver fonte oficial ↗</a><span class="event-source">${e.source}</span></div></div></article>`).join('')}</div></div>
+  <button class="events-nav events-prev" type="button" aria-label="Evento anterior">‹</button><button class="events-nav events-next" type="button" aria-label="Próximo evento">›</button>
+  <div class="events-foot"><div class="events-dots">${OPENING_EVENTS.map((e,i)=>`<button class="events-dot${i?'':' active'}" type="button" data-i="${i}" aria-label="Ir para ${e.name}"></button>`).join('')}</div><div class="events-progress" aria-hidden="true"><i></i></div><button class="events-skip" type="button">Entrar no site</button></div>
+ </div>`;
+ document.body.appendChild(wrap);
+ const track=wrap.querySelector('.events-track'),dots=[...wrap.querySelectorAll('.events-dot')],bar=wrap.querySelector('.events-progress i'),viewport=wrap.querySelector('.events-viewport');
+ let index=0,timer=null,started=0,paused=false,closed=false;const delay=5200,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function show(i){index=(i+OPENING_EVENTS.length)%OPENING_EVENTS.length;track.style.transform=`translateX(-${index*100}%)`;dots.forEach((d,j)=>d.classList.toggle('active',j===index));restart()}
+ function restart(){clearTimeout(timer);bar.style.transition='none';bar.style.width='0';if(closed||paused||reduced)return;requestAnimationFrame(()=>{bar.style.transition=`width ${delay}ms linear`;bar.style.width='100%'});timer=setTimeout(()=>show(index+1),delay)}
+ function pause(v){paused=v;restart()}
+ function close(){if(closed)return;closed=true;clearTimeout(timer);sessionStorage.setItem('ag-eventos-abertura-v1','1');wrap.classList.remove('show');document.body.style.overflow='';setTimeout(()=>wrap.remove(),300)}
+ wrap.querySelector('.events-close').onclick=close;wrap.querySelector('.events-skip').onclick=close;
+ wrap.querySelector('.events-prev').onclick=()=>show(index-1);wrap.querySelector('.events-next').onclick=()=>show(index+1);
+ dots.forEach(d=>d.onclick=()=>show(+d.dataset.i));
+ wrap.addEventListener('click',e=>{if(e.target===wrap)close()});
+ wrap.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(index-1);if(e.key==='ArrowRight')show(index+1)});
+ ['mouseenter','focusin'].forEach(ev=>wrap.addEventListener(ev,()=>pause(true)));
+ ['mouseleave','focusout'].forEach(ev=>wrap.addEventListener(ev,()=>pause(false)));
+ let startX=null,startY=null;
+ viewport.addEventListener('pointerdown',e=>{startX=e.clientX;startY=e.clientY;pause(true);viewport.setPointerCapture?.(e.pointerId)});
+ viewport.addEventListener('pointerup',e=>{if(startX===null)return;const dx=e.clientX-startX,dy=e.clientY-startY;startX=null;pause(false);if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy))show(index+(dx<0?1:-1))});
+ viewport.addEventListener('pointercancel',()=>{startX=null;pause(false)});
+ document.addEventListener('visibilitychange',()=>pause(document.hidden));
+ setTimeout(()=>{if(closed)return;document.body.style.overflow='hidden';wrap.classList.add('show');wrap.querySelector('.events-close').focus({preventScroll:true});restart()},650);
+}
+
+window.addEventListener('hashchange',render);render();openingEventsBanner();
 </script>
 </body></html>
