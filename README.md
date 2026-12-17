@@ -64,3 +64,7 @@ Rocha com cronograma Salvador → Barreiras até hoje: datas só verificadas
 2025 Band, 2026 Farm Show e nascimento da Agricultura da Gente) e lacunas
 sinalizadas (início no rádio/universidade e fase em Salvador). Destaque
 família/fé só com publicação pública dele, sem dados de menores.
+
+## Banner acima, TV abaixo
+Banner Manifesto antes da seção TV. Player no enquadramento real do stream
+(856×480), sem poster genérico e sem tarjas: vídeo preenche o quadro.
