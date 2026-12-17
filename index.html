@@ -390,6 +390,27 @@ footer a.social-btn:hover{background:#fffdf7;border-color:var(--verde2);box-shad
 .agroagenda-feed-fallback{color:#68715f;font-size:13px;line-height:1.7;text-align:center;padding:18px 8px}
 @media(max-width:900px){.agroagenda-layout{grid-template-columns:1fr}.agroagenda-feed{max-width:560px;width:100%;margin:0 auto}}
 @media(max-width:560px){.agroagenda-steps{grid-template-columns:1fr}.agroagenda-feed{padding:10px;border-radius:16px}}
+/* Feed Agro Agenda em visual de rede social (CSS/SVG próprios, sem código de terceiros) */
+.agroagenda-feed{padding:0;overflow:hidden;border-radius:28px;max-width:470px;width:100%;justify-self:center}
+.ig-top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 8px}
+.ig-wordmark{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:25px;font-weight:700;color:#1d2a1c;letter-spacing:-.5px}
+.ig-top-actions{display:flex;gap:18px;align-items:center}
+.ig-top-actions a,.ig-bottom a{color:#1d2a1c;display:grid;place-items:center}
+.ig-top-actions svg,.ig-bottom svg{width:25px;height:25px}
+.ig-stories{display:flex;gap:14px;overflow-x:auto;padding:8px 16px 12px;scrollbar-width:none;border-bottom:1px solid #e7e2d2}
+.ig-stories::-webkit-scrollbar{display:none}
+.ig-story{flex:0 0 auto;text-align:center;text-decoration:none;color:#33402f;font-size:11px;line-height:1.25;width:62px}
+.ig-ring{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 5px;border-radius:50%;padding:3px;background:conic-gradient(from 210deg,var(--mostarda,#c2941f),#7d9b5e,var(--verde2,#2f5d3a),var(--mostarda,#c2941f))}
+.ig-ring i{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#f6f1df;border:2px solid #fff;font-style:normal;font-family:Georgia,serif;font-size:20px;font-weight:700;color:#2f5d3a}
+.ig-post{padding:10px 12px 4px}
+.ig-post .instagram-media{border-radius:14px!important}
+.ig-caption{font-size:13.5px;line-height:1.6;color:#2c362a;padding:2px 6px 10px;margin:0}
+.ig-caption b{color:#1d2a1c}
+.ig-bottom{display:flex;justify-content:space-around;align-items:center;padding:10px 8px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #e7e2d2;background:#fffdf7}
+.ig-bottom a.active{color:var(--mostarda-escura,#8a6a14)}
+.ig-avatar{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:linear-gradient(145deg,var(--mostarda,#c2941f),#2f5d3a);color:#fff;font-size:11px;font-weight:800}
+.agroagenda-feed .agroagenda-feed-fallback{padding:10px 14px 14px}
+@media(max-width:560px){.agroagenda-feed{border-radius:22px;padding:0}.ig-wordmark{font-size:23px}}
 
 /* Pitadas de mostarda: só detalhes, sem poluir */
 :root{--mostarda:#c2941f;--mostarda-escura:#8a6a14;--mostarda-suave:#e6cd85}
@@ -643,10 +664,15 @@ function agroAgendaGestorSection(){return `<section class="section agroagenda-se
    <p><strong>Evento gratuito:</strong> gestão sem custo. <strong>Evento pago:</strong> criação gratuita, com taxa sobre os ingressos vendidos, conforme as condições da plataforma.</p>
    <div class="cta"><a class="btn" href="https://agroagenda.agr.br/" target="_blank" rel="noopener">Criar ou encontrar evento ↗</a><a class="btn ghost" href="https://www.instagram.com/agroagenda/" target="_blank" rel="noopener">Seguir @agroagenda ↗</a></div>
   </div>
-  <aside class="agroagenda-feed" aria-label="Publicação do Agro Agenda Gestor no Instagram">
-   <div class="agroagenda-feed-head"><div><strong>Feed do @agroagenda</strong><small>Publicação oficial · AgroAgenda Gestor em 6 passos</small></div><a href="https://www.instagram.com/p/DhDPFN7T12A/" target="_blank" rel="noopener">Abrir ↗</a></div>
+  <aside class="agroagenda-feed" aria-label="Feed do Agro Agenda Gestor no Instagram">
+   <div class="ig-top"><span class="ig-wordmark">Agro Agenda</span><span class="ig-top-actions"><a href="https://www.instagram.com/agroagenda/" target="_blank" rel="noopener" aria-label="Curtidas no Instagram do Agro Agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"/></svg></a><a href="https://www.instagram.com/p/DhDPFN7T12A/" target="_blank" rel="noopener" aria-label="Abrir publicação do Agro Agenda Gestor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.2 13.8M21 3l-6.8 18-3.4-7.2L3.6 10.4 21 3Z"/></svg></a></span></div>
+   <div class="ig-stories" aria-label="AgroAgenda Gestor em 6 passos"><a class="ig-story" href="https://agroagenda.agr.br/" target="_blank" rel="noopener" aria-label="Passo 1: Criar"><span class="ig-ring"><i>1</i></span>Criar</a><a class="ig-story" href="https://agroagenda.agr.br/" target="_blank" rel="noopener" aria-label="Passo 2: Publicar"><span class="ig-ring"><i>2</i></span>Publicar</a><a class="ig-story" href="https://agroagenda.agr.br/" target="_blank" rel="noopener" aria-label="Passo 3: Inscrições"><span class="ig-ring"><i>3</i></span>Inscrições</a><a class="ig-story" href="https://agroagenda.agr.br/" target="_blank" rel="noopener" aria-label="Passo 4: Público"><span class="ig-ring"><i>4</i></span>Público</a><a class="ig-story" href="https://agroagenda.agr.br/" target="_blank" rel="noopener" aria-label="Passo 5: Check-in"><span class="ig-ring"><i>5</i></span>Check-in</a><a class="ig-story" href="https://agroagenda.agr.br/" target="_blank" rel="noopener" aria-label="Passo 6: Certificado"><span class="ig-ring"><i>6</i></span>Certificado</a></div>
+   <div class="ig-post">
    <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DhDPFN7T12A/" data-instgrm-version="14" style="background:#FFF;border:0;border-radius:3px;box-shadow:0 0 1px 0 rgba(0,0,0,.5),0 1px 10px 0 rgba(0,0,0,.15);margin:0 auto;max-width:540px;min-width:0;padding:0;width:100%"><div class="agroagenda-feed-fallback">Carregando a publicação oficial do Agro Agenda Gestor…<br><a href="https://www.instagram.com/p/DhDPFN7T12A/" target="_blank" rel="noopener">Ler no Instagram ↗</a></div></blockquote>
-   <p class="agroagenda-feed-fallback">Se o Instagram bloquear a incorporação neste navegador, use “Abrir” para ler o feed na publicação original.</p>
+   <p class="ig-caption"><b>agroagenda</b> AgroAgenda Gestor em 6 passos: da criação do evento ao certificado validado.</p>
+   </div>
+   <p class="agroagenda-feed-fallback">Se o Instagram bloquear a incorporação neste navegador, <a href="https://www.instagram.com/p/DhDPFN7T12A/" target="_blank" rel="noopener">abra a publicação original ↗</a></p>
+   <nav class="ig-bottom" aria-label="Atalhos do feed Agro Agenda"><a class="active" href="#/" aria-label="Início do feed"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2 3.5 10.6V21h6v-6.2h5V21h6V10.6L12 3.2Z"/></svg></a><a href="https://agroagenda.agr.br/" target="_blank" rel="noopener" aria-label="Encontrar eventos no Agro Agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg></a><a href="https://www.instagram.com/agroagenda/reels/" target="_blank" rel="noopener" aria-label="Reels do Agro Agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="m10 8.8 5.2 3.2L10 15.2V8.8Z" fill="currentColor" stroke="none"/><path d="M3.5 8h17M8 3.5 6 8m7-4.5L11 8m7-4.5L16 8"/></svg></a><a href="https://www.instagram.com/agroagenda/" target="_blank" rel="noopener" aria-label="Perfil do Agro Agenda no Instagram"><span class="ig-avatar">AA</span></a></nav>
   </aside>
  </div>
 </section>`}

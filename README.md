@@ -146,3 +146,11 @@ barra superior, faixa de destaques e rodapé em mostarda; ticker com rótulo
 mostarda e destaques dourados; cards com base mostarda na imagem, etiquetas em
 fundo mostarda claro e topo mostarda nos cards do painel/vagas/fatos. Verde e
 areia seguem dominantes; layout inalterado.
+
+## Feed Agro Agenda em visual de rede social
+Referência avaliada: Mbouziani/Instagram_CloneUI-Flutter (Flutter, telas
+Home/Search/Reels/Likes/Account e widgets de story/post). O repositório não
+tem arquivo de licença, então nenhum código ou asset foi copiado; só o
+conceito visual genérico foi recriado em CSS/SVG próprios: barra superior,
+stories dos 6 passos com anel verde/mostarda, publicação oficial incorporada,
+legenda e navegação inferior com atalhos reais.
