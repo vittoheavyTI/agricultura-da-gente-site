@@ -185,6 +185,72 @@ body{padding-top:36px}.topbar{top:36px!important}.skip:focus{top:48px}
 @media(max-width:560px){.ticker-label{padding:0 10px}.ticker-label span{display:none}.weather-form{flex-direction:column}.weather-now{grid-template-columns:1fr}.weather-stats,.quote-grid,.producer-links{grid-template-columns:1fr 1fr}.forecast{grid-template-columns:repeat(2,1fr)}.producer-card{padding:19px}}
 @media(prefers-reduced-motion:reduce){.ticker-track{animation:none}.ticker-viewport{overflow-x:auto}}
 
+
+/* Notebook 1366x768: enquadramento compacto, sem cortes e sem vazios */
+@media(min-width:761px) and (max-width:1500px){
+ .topbar{gap:12px;padding:6px 3vw}
+ .brand img{height:44px;max-width:150px}
+ .top-player{padding:4px 13px 4px 4px}.top-player .play{width:38px;height:38px;flex-basis:38px}
+ nav.main{padding:4px}nav.main a{font-size:12.5px;padding:7px 10px}
+ .hero-home{min-height:calc(100svh - 94px);padding:30px 3.5vw 34px}
+ .hero-copy{width:min(680px,62vw)}
+ .hero-copy h1{font-size:clamp(42px,4.35vw,60px);line-height:1.01}
+ .hero-copy .lead{font-size:14.5px;line-height:1.58;max-width:610px}
+ .cta{margin-top:19px}.btn{min-height:42px;padding-inline:19px}
+ .meta{margin-top:22px;padding-top:13px;gap:22px}
+ .strip{padding:10px 3.5vw;gap:12px}
+ .section,.wrap{padding:42px 3.5vw}
+ .head{gap:3vw;margin-bottom:24px}
+ .head h2{font-size:clamp(31px,3.15vw,44px)}
+ .head p{line-height:1.58}
+ .grid{gap:16px}
+ .card figure img{height:172px}
+ .card .info{padding:13px 2px}
+ .card h3{font-size:20px;line-height:1.16}
+ .card p{line-height:1.52;margin:.45em 0}
+ .producer-grid{gap:16px}
+ .producer-card{padding:19px;border-radius:19px}
+ .producer-card h3{font-size:25px}
+ .weather-form{margin:14px 0 8px}
+ .weather-actions{margin:8px 0 13px}
+ .weather-now{padding:16px;gap:14px}
+ .weather-temp{font-size:48px}
+ .weather-stats{gap:8px;margin:10px 0}
+ .weather-stats span{padding:10px}
+ .forecast{gap:6px;margin-top:10px}
+ .forecast article{padding:9px 5px}
+ .quote-grid{gap:8px;margin:14px 0}
+ .quote-card{padding:12px}
+ .quote-card strong{font-size:22px}
+ .producer-links{gap:8px;margin-top:13px}
+ .producer-links a{padding:12px}
+ .manifesto-banner{padding:24px 3.5vw 2px}
+ .manifesto-banner figure{max-width:1020px;margin-inline:auto}
+ .manifesto-banner img{width:100%;max-height:320px;object-fit:contain}
+ .manifesto-banner figcaption{padding:10px 15px}
+ .tv-section{padding-block:38px}
+ .tv-layout{grid-template-columns:minmax(300px,.82fr) minmax(0,1.18fr);gap:34px}
+ .tv-copy p{line-height:1.58}
+ .tv-points{margin:15px 0}
+ .tv-stage{width:min(100%,760px);justify-self:end;padding:10px;border-radius:19px}
+ .tv-stage video{border-radius:13px}
+ .story{gap:3.5vw}.story img{height:340px}
+ .story .big{font-size:clamp(26px,2.7vw,38px)}
+ .numbers{margin-top:24px;padding-top:15px}
+ .numbers b{font-size:27px}
+ .prog article{padding-block:13px}
+ .partner-nav{margin-top:12px}
+ .partner-nav button{width:40px;height:40px}
+ footer{padding:38px 3.5vw 26px;gap:26px}
+}
+@media(min-width:761px) and (max-width:1500px) and (max-height:820px){
+ .hero-home{padding-block:24px 28px}
+ .hero-copy h1{font-size:clamp(40px,4vw,55px)}
+ .section,.wrap{padding-block:36px}
+ .tv-section{padding-block:32px}
+ .tv-stage{width:min(100%,700px)}
+}
+
 </style>
 </head>
 <body>

@@ -84,3 +84,8 @@ válidos de todos os itens; se a fonte falhar, preserva a última cotação com
 a data dela. Dólar PTAX é buscado ao vivo na API oficial do Banco Central.
 Indicadores CEPEA/ESALQ são CC BY-NC: uso comercial exige autorização do
 CEPEA — confirmar antes de monetizar o portal.
+
+## Enquadramento notebook 1366×768
+Layout compacto para notebook: topo e hero cabendo na primeira tela sem
+corte, seções com menos respiro, cards de notícias mais baixos, banner
+limitado em largura/altura e TV menor, mantendo o enquadramento geral.
