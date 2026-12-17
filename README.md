@@ -15,3 +15,12 @@ Notícias, histórias e programação ainda são ilustrativas. A rádio só toca
 demonstrativo, sem senha, e salva alterações somente no navegador de teste.
 Antes da publicação oficial, confirmar contatos, parceiros, textos jurídicos,
 autenticação segura e backup do site atual.
+
+## Atualização 17/12/2026 — informações reais
+Conteúdo genérico substituído por informações reais do
+agriculturadagente.com.br (notícias Em Destaque/Últimas Notícias com fonte e
+data, banner Manifesto Agro Familiar Brasileiro, Canal TV, Painel do Dia,
+Parceiros do agro: Hub Salvador, N3, ABAPA e AIBA; Apoio Institucional:
+Sicredi, SENAI Cimatec, Sicoob, BNB e Sebrae), das redes
+@agriculturadagente/@eusoufabiorocha e do documento de identidade.
+Sem loja, mesmo layout.
