@@ -24,3 +24,9 @@ Parceiros do agro: Hub Salvador, N3, ABAPA e AIBA; Apoio Institucional:
 Sicredi, SENAI Cimatec, Sicoob, BNB e Sebrae), das redes
 @agriculturadagente/@eusoufabiorocha e do documento de identidade.
 Sem loja, mesmo layout.
+
+## Vídeos do Instagram
+Os quatro vídeos da Início usam o player oficial do Instagram
+(`instagram-media` + `embed.js`) em modo clique-para-assistir: o print é a
+capa de reserva e o vídeo carrega dentro do card, sem levar a pessoa ao
+Instagram. A publicação original continua como link de reserva.
