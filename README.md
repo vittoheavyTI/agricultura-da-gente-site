@@ -111,3 +111,9 @@ claramente marcados como prévia. Fonte real futura: SINE / Portal Emprega
 Brasil, sempre atualizada e filtrada pela cidade/região do perfil; por ora
 o botão leva ao portal oficial e nenhuma vaga de exemplo é apresentada como
 aberta.
+
+## Rodapé diferenciado e redes sociais
+Rodapé em verde-sálvia suave, diferenciado do restante da página sem cor
+forte, com botões das redes sociais oficiais configuradas: Instagram,
+Facebook e WhatsApp. O botão de YouTube só aparece se uma URL oficial for
+configurada no painel — nenhuma foi confirmada até 17/12/2026.

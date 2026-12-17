@@ -311,6 +311,15 @@ body{padding-top:0!important}
 .job-card h3{font-size:22px;line-height:1.15}.job-card p{color:#5b6557;font-size:13.5px}
 .job-meta{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0}.job-meta span{border:1px solid var(--linha);border-radius:999px;padding:5px 10px;font-size:11.5px;background:var(--papel)}
 .job-card .source-note{margin-top:12px}
+
+/* Rodapé diferenciado em verde-sálvia suave + botões das redes sociais */
+footer{background:linear-gradient(180deg,#e8edda 0%,#dde6cd 100%);border-top:1px solid #c3d0aa;box-shadow:inset 0 1px 0 #ffffff90}
+footer .copyright{border-top-color:#bfcda6}
+.footer-social{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+footer a.social-btn{display:inline-flex;align-items:center;gap:8px;margin:0;padding:9px 14px;border:1px solid #aebf94;border-radius:999px;background:#fffdf7cc;color:var(--verde2);font-size:12.5px;font-weight:700;line-height:1;text-decoration:none;box-shadow:0 8px 20px #42543c14;transition:transform .2s,background .2s,color .2s,border-color .2s}
+footer a.social-btn:hover{background:var(--verde2);border-color:var(--verde2);color:#fff;text-decoration:none;transform:translateY(-2px)}
+footer a.social-btn svg{width:17px;height:17px;flex:0 0 17px}
+@media(max-width:760px){.footer-social{gap:8px}footer a.social-btn{padding:9px 12px}}
 </style>
 </head>
 <body>
@@ -402,11 +411,23 @@ function header(active=''){
  <button class="menu-btn" aria-expanded="false" onclick="const n=document.getElementById('mainNav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">Menu</button>
  <nav class="main" id="mainNav" aria-label="Navegação principal">${links.map(l=>`<a class="${active===l[0]?'active':''}" href="${l[2]}">${l[1]}</a>`).join('')}</nav></header>`;
 }
-function footer(){const s=DB.settings;return `<footer><div><img src="${esc(s.logo||IMG.logo)}" alt="${esc(s.name)}" style="height:64px;width:auto"><p>${esc(s.slogan)}: notícias, rádio, histórias e articulação de parceiros a serviço de quem vive da terra.</p><p>${esc(s.address)}<br>${esc(s.cnpj)}</p></div>
+function footer(){const s=DB.settings;const icons={
+instagram:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>',
+facebook:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.4V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3h2.6v7h2.4Z"/></svg>',
+whatsapp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.7 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5Z"/><path d="M9 8.5c.2 2.8 3.7 6.2 6.5 6.5l1-1.6-2.6-1.2-1.1.8a7.4 7.4 0 0 1-2.5-2.5l.8-1.1L9.9 6.8 9 8.5Z" fill="currentColor" stroke="none"/></svg>',
+youtube:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3V9Z" fill="currentColor" stroke="none"/></svg>'};
+const social=[
+s.instagram?`<a class="social-btn" href="${esc(s.instagram)}" target="_blank" rel="noopener" aria-label="Instagram da Agricultura da Gente">${icons.instagram}Instagram</a>`:'',
+s.facebook?`<a class="social-btn" href="${esc(s.facebook)}" target="_blank" rel="noopener" aria-label="Facebook da Agricultura da Gente">${icons.facebook}Facebook</a>`:'',
+s.whatsapp?`<a class="social-btn" href="https://wa.me/${esc(s.whatsapp.replace(/\D/g,''))}" target="_blank" rel="noopener" aria-label="WhatsApp da Agricultura da Gente">${icons.whatsapp}WhatsApp</a>`:'',
+s.youtube?`<a class="social-btn" href="${esc(s.youtube)}" target="_blank" rel="noopener" aria-label="YouTube da Agricultura da Gente">${icons.youtube}YouTube</a>`:''
+].join('');
+return `<footer><div><img src="${esc(s.logo||IMG.logo)}" alt="${esc(s.name)}" style="height:64px;width:auto"><p>${esc(s.slogan)}: notícias, rádio, histórias e articulação de parceiros a serviço de quem vive da terra.</p><p>${esc(s.address)}<br>${esc(s.cnpj)}</p>${social?`<nav class="footer-social" aria-label="Redes sociais da Agricultura da Gente">${social}</nav>`:''}</div>
 <div><h3>Navegue</h3><a href="#/noticias">Notícias</a><a href="#/radio">Rádio ao vivo</a><a href="#/produtores">Histórias</a><a href="#/sobre">Quem somos</a></div>
 <div><h3>Ajuda</h3><a href="#/privacidade">Privacidade</a><a href="#/termos">Termos de uso</a><a href="#/admin">Área administrativa</a></div>
-<div><h3>Contato</h3><a href="mailto:${esc(s.email)}">${esc(s.email)}</a>${s.whatsapp?`<a href="https://wa.me/${esc(s.whatsapp.replace(/\D/g,''))}" target="_blank" rel="noopener">WhatsApp</a>`:''}${s.instagram?`<a href="${esc(s.instagram)}" target="_blank" rel="noopener">Instagram</a>`:''}${s.facebook?`<a href="${esc(s.facebook)}" target="_blank" rel="noopener">Facebook</a>`:''}${s.youtube?`<a href="${esc(s.youtube)}" target="_blank" rel="noopener">YouTube</a>`:''}</div>
+<div><h3>Contato</h3><a href="mailto:${esc(s.email)}">${esc(s.email)}</a></div>
 <div class="copyright"><span>${esc(s.copyright)}</span><span>Notícias, rádio e histórias da agricultura familiar.</span></div></footer>`}
+
 function shell(active,content){return header(active)+`<main id="conteudo" tabindex="-1">${content}</main>`+footer()}
 
 function newsCard(n){return `<article class="card"><figure><a href="#/noticia/${esc(n.slug)}"><img src="${esc(n.image)}" alt="" loading="lazy"></a></figure><div class="info"><span class="tag">${esc(n.category)}</span><h3><a href="#/noticia/${esc(n.slug)}" style="color:inherit;text-decoration:none">${esc(n.title)}</a></h3><p>${esc(n.excerpt)}</p><p>${new Date(n.date+'T12:00:00').toLocaleDateString('pt-BR')} · ${esc(n.author)}</p></div></article>`}
