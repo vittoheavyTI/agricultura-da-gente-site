@@ -55,3 +55,12 @@ Vídeo otimizado embutido no arquivo único (10s, sem áudio, autoplay mudo em l
 Parceiros em uma linha só, com setas, arrastar, avanço automático suave a
 cada 3,5s e pausa ao passar o mouse, focar ou tocar. Sem avanço automático
 com `prefers-reduced-motion`.
+
+## Gente que produz — páginas ricas e Fábio Rocha
+Capas reais dos reels (Fábio/Cooperfan/Empório/Feira), título sem corte e
+páginas de detalhe com fatos, fotos, vídeo, fontes e links. Página do Fábio
+Rocha com cronograma Salvador → Barreiras até hoje: datas só verificadas
+(2002 agro do Oeste, anos 2000 TV Oeste, 2006 Grand Prix, 2012 Barreiras,
+2025 Band, 2026 Farm Show e nascimento da Agricultura da Gente) e lacunas
+sinalizadas (início no rádio/universidade e fase em Salvador). Destaque
+família/fé só com publicação pública dele, sem dados de menores.
