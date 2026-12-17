@@ -78,12 +78,14 @@ footer{padding:54px 4.1vw 36px;border-top:1px solid var(--linha);display:grid;gr
 
 /* Quem faz parte da rede: carrossel em uma linha só */
 .partner-carousel{position:relative}
-.partner-viewport{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;cursor:grab;padding-bottom:6px;outline-offset:4px}
+.partner-viewport{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;cursor:grab;padding-bottom:6px;outline-offset:4px}
 .partner-viewport::-webkit-scrollbar{display:none}
-.partner-viewport.dragging{cursor:grabbing;scroll-snap-type:none}
+.partner-viewport.dragging{cursor:grabbing}
 .partner-track{display:flex;gap:20px}
-.partner-track>.card{flex:0 0 calc((100% - 40px)/3);scroll-snap-align:start;user-select:none}
-.partner-track>.card img{-webkit-user-drag:none;pointer-events:none}
+.partner-track>.card{flex:0 0 calc((100% - 40px)/3);user-select:none}
+.partner-track>.card figure{background:#fff}
+.partner-track>.card figure img{object-fit:contain;object-position:center;padding:20px 28px;background:#fff;-webkit-user-drag:none;pointer-events:none}
+.partner-track>.card:hover figure img{transform:none}
 .partner-nav{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
 .partner-nav button{width:46px;height:46px;border-radius:999px;border:1px solid var(--verde2);background:transparent;color:var(--verde2);font-size:20px;line-height:1;cursor:pointer;transition:background .25s,color .25s,transform .25s}
 .partner-nav button:hover{background:var(--verde2);color:#fff;transform:translateY(-1px)}
@@ -652,25 +654,38 @@ function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
 function makeNewsCSV(){return ['titulo;categoria;data;autor;publicada',...DB.news.map(n=>[n.title,n.category,n.date,n.author,n.active?'sim':'não'].map(csvCell).join(';'))].join('\n')}
 function importBackup(input){const file=input.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{try{const parsed=JSON.parse(r.result);const data=parsed.data||parsed;if(!data.settings||!Array.isArray(data.news))throw new Error('formato');DB=data;save();applyIdentity();audit('Importou backup JSON');toast('Backup importado.');render()}catch(e){toast('Arquivo de backup inválido.')}};r.readAsText(file)}
 function resetDemo(){if(!confirm('Restaurar a demonstração e apagar alterações deste navegador?'))return;DB=seed(defaultData());save();applyIdentity();toast('Demonstração restaurada.');render()}
-let partnerTimer=null;
+let partnerRaf=null;
 function partnerStep(v){const c=v.querySelector('.card');return c?c.getBoundingClientRect().width+20:v.clientWidth}
-function partnerSlide(dir){const v=document.getElementById('partnerCarousel');if(!v)return;const step=partnerStep(v),max=v.scrollWidth-v.clientWidth-4;
- if(dir>0&&v.scrollLeft>=max)v.scrollTo({left:0,behavior:'smooth'});
- else if(dir<0&&v.scrollLeft<=4)v.scrollTo({left:max,behavior:'smooth'});
- else v.scrollBy({left:dir*step,behavior:'smooth'})}
-function initPartnerCarousel(){const v=document.getElementById('partnerCarousel');if(partnerTimer){clearInterval(partnerTimer);partnerTimer=null}if(!v)return;
- let paused=false,dragging=false,startX=0,startScroll=0,moved=false;
+function partnerPeriod(v){const t=v.querySelector('.partner-track');return t?(t.scrollWidth+20)/2:0}
+function partnerNormalize(v){const period=partnerPeriod(v);if(period>0){if(v.scrollLeft>=period)v.scrollLeft-=period;else if(v.scrollLeft<0)v.scrollLeft+=period}}
+function partnerSlide(dir){const v=document.getElementById('partnerCarousel');if(!v)return;const step=partnerStep(v),period=partnerPeriod(v);
+ if(dir>0&&period>0&&v.scrollLeft+step>=period)v.scrollLeft-=period;
+ else if(dir<0&&period>0&&v.scrollLeft-step<0)v.scrollLeft+=period;
+ v.scrollBy({left:dir*step,behavior:'smooth'})}
+function initPartnerCarousel(){const v=document.getElementById('partnerCarousel');if(partnerRaf){cancelAnimationFrame(partnerRaf);partnerRaf=null}if(!v)return;
+ const track=v.querySelector('.partner-track');
+ if(track&&!track.dataset.loop){const clones=[...track.children].map(c=>{const n=c.cloneNode(true);n.setAttribute('aria-hidden','true');return n});clones.forEach(n=>track.appendChild(n));track.dataset.loop='1'}
+ let paused=false,dragging=false,startX=0,startScroll=0,moved=false,visible=true,resumeAt=0;
  const pause=()=>paused=true,unpause=()=>paused=false;
  v.addEventListener('mouseenter',pause);v.addEventListener('mouseleave',unpause);
  v.addEventListener('focusin',pause);v.addEventListener('focusout',unpause);
- v.addEventListener('touchstart',pause,{passive:true});v.addEventListener('touchend',()=>setTimeout(unpause,2500),{passive:true});
- v.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;dragging=true;moved=false;startX=e.clientX;startScroll=v.scrollLeft;v.classList.add('dragging');try{v.setPointerCapture(e.pointerId)}catch(err){}});
- v.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-startX;if(Math.abs(dx)>4)moved=true;v.scrollLeft=startScroll-dx});
- const endDrag=()=>{dragging=false;v.classList.remove('dragging')};
+ v.addEventListener('touchstart',()=>{paused=true;resumeAt=0},{passive:true});
+ v.addEventListener('touchend',()=>{partnerNormalize(v);resumeAt=performance.now()+2500},{passive:true});
+ v.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;dragging=true;paused=true;moved=false;startX=e.clientX;startScroll=v.scrollLeft;v.classList.add('dragging');try{v.setPointerCapture(e.pointerId)}catch(err){}});
+ v.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-startX;if(Math.abs(dx)>4)moved=true;v.scrollLeft=startScroll-dx;partnerNormalize(v);startScroll=v.scrollLeft;startX=e.clientX});
+ const endDrag=()=>{dragging=false;v.classList.remove('dragging');resumeAt=performance.now()+1200};
  v.addEventListener('pointerup',endDrag);v.addEventListener('pointercancel',endDrag);
  v.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();partnerSlide(1)}else if(e.key==='ArrowLeft'){e.preventDefault();partnerSlide(-1)}});
+ if('IntersectionObserver' in window)new IntersectionObserver(es=>{visible=es[0].isIntersecting},{threshold:.05}).observe(v);
  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(!reduced)partnerTimer=setInterval(()=>{if(!paused&&!dragging&&!document.hidden&&document.body.contains(v))partnerSlide(1)},3500)}
+ if(reduced)return;
+ let last=performance.now();
+ const tick=now=>{if(!document.body.contains(v)){partnerRaf=null;return}
+  const dt=Math.min(now-last,100);last=now;
+  if(resumeAt&&now>=resumeAt){paused=false;resumeAt=0}
+  if(!paused&&!dragging&&visible&&!document.hidden){v.scrollLeft+=42*dt/1000;partnerNormalize(v)}
+  partnerRaf=requestAnimationFrame(tick)};
+ partnerRaf=requestAnimationFrame(tick)}
 function render(){try{applyIdentity();const raw=(location.hash||'#/').replace(/^#\/?/,'');const [path,param]=raw.split('/');let html;
  if(!path)html=homePage();else if(path==='radio')html=radioPage();else if(path==='noticias')html=newsPage();else if(path==='noticia')html=newsDetail(param);else if(path==='produtores')html=producersPage();else if(path==='produtor')html=producerDetail(param);else if(path==='sobre')html=aboutPage();else if(path==='contato')html=contactPage();else if(['privacidade','termos'].includes(path))html=infoPage(path);else if(path==='entrar'||path==='cadastro')html=accountPage();else if(path==='minha-pagina')html=myPage();else if(path==='admin')html=adminPage();else html=notFound();
  document.getElementById('app').innerHTML=html;window.scrollTo({top:0,behavior:'instant'});initHeroVideo();initPartnerCarousel();initProducerPanel();initAgroAgendaFeed();}catch(e){try{DB=seed(defaultData());document.getElementById('app').innerHTML=homePage();initHeroVideo();initPartnerCarousel()}catch(e2){document.getElementById('app').innerHTML='<main style="max-width:760px;margin:12vh auto;padding:24px"><h1>Agricultura da Gente</h1><p>Não foi possível carregar a prévia neste navegador. Tente recarregar a página.</p></main>'}}}
