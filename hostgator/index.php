@@ -17,6 +17,7 @@ $inject = '<script>window.__AG_SERVER__=true;'
     . 'window.__AG_CSRF__=' . json_encode(ag_csrf()) . ';</script>';
 
 $html = str_replace('</head>', $inject . '</head>', $html);
+header('Cache-Control: no-cache, must-revalidate');
 header('Content-Type: text/html; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: strict-origin-when-cross-origin');
