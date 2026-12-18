@@ -62,7 +62,21 @@ function ag_content(): ?array {
         $row = ag_db()->query('SELECT data FROM ag_content WHERE id = 1')->fetch();
         if (!$row || empty($row['data'])) return null;
         $data = json_decode($row['data'], true);
-        return is_array($data) ? $data : null;
+        if (!is_array($data)) return null;
+        // Migração única: se ainda há mídia base64 no banco, externaliza e
+        // regrava enxuto, para as próximas visitas não lerem MBs do MySQL.
+        if (strpos($row['data'], 'data:') !== false) {
+            $clean = ag_externalize_media($data);
+            $json = json_encode($clean, JSON_UNESCAPED_UNICODE);
+            if (is_string($json) && strlen($json) < strlen($row['data'])) {
+                try {
+                    ag_db()->prepare('UPDATE ag_content SET data = ? WHERE id = 1 AND data = ?')
+                        ->execute([$json, $row['data']]);
+                } catch (Throwable $e) { /* leitura segue com a versão limpa */ }
+                return $clean;
+            }
+        }
+        return $data;
     } catch (Throwable $e) { return null; }
 }
 
@@ -79,4 +93,42 @@ function ag_audit(string $action, ?int $userId = null): void {
         $st = ag_db()->prepare('INSERT INTO ag_audit (user_id, action, ip) VALUES (?, ?, ?)');
         $st->execute([$userId, mb_substr($action, 0, 500), $_SERVER['REMOTE_ADDR'] ?? null]);
     } catch (Throwable $e) { /* auditoria nunca derruba a operação */ }
+}
+
+/* Latência: mídia embutida em base64 no conteúdo do banco duplicava o HTML
+   (produção servia ~7,3 MB por visita, sem cache). Extrai cada data URI
+   para arquivo em uploads/media/<hash>.<ext> (cacheável, imutável pelo
+   hash) e troca a referência pela URL. Idempotente. */
+function ag_externalize_media($data) {
+    if (is_string($data)) {
+        if (strpos($data, 'data:') === false) return $data;
+        return preg_replace_callback(
+            '#data:(image/(?:png|jpeg|webp|gif|avif)|video/(?:mp4|webm));base64,([A-Za-z0-9+/=]+)#',
+            static function (array $m): string {
+                $ext = ['image/png'=>'png','image/jpeg'=>'jpg','image/webp'=>'webp',
+                        'image/gif'=>'gif','image/avif'=>'avif',
+                        'video/mp4'=>'mp4','video/webm'=>'webm'][$m[1]] ?? null;
+                if (!$ext) return $m[0];
+                $raw = base64_decode($m[2], true);
+                if ($raw === false || $raw === '' || strlen($raw) > 25 * 1024 * 1024) return $m[0];
+                if (strpos($m[1], 'image/') === 0 && @getimagesizefromstring($raw) === false) return $m[0];
+                $dir = dirname(__DIR__) . '/uploads/media';
+                if (!is_dir($dir) && !@mkdir($dir, 0755, true)) return $m[0];
+                $name = substr(hash('sha256', $raw), 0, 20) . '.' . $ext;
+                $path = $dir . '/' . $name;
+                if (!is_file($path)) {
+                    $tmp = $path . '.tmp' . getmypid();
+                    if (@file_put_contents($tmp, $raw) === false) return $m[0];
+                    @chmod($tmp, 0644);
+                    if (!@rename($tmp, $path)) { @unlink($tmp); if (!is_file($path)) return $m[0]; }
+                }
+                return 'uploads/media/' . $name;
+            },
+            $data
+        );
+    }
+    if (is_array($data)) {
+        foreach ($data as $k => $v) $data[$k] = ag_externalize_media($v);
+    }
+    return $data;
 }

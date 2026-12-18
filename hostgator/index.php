@@ -17,7 +17,11 @@ $inject = '<script>window.__AG_SERVER__=true;'
     . 'window.__AG_CSRF__=' . json_encode(ag_csrf()) . ';</script>';
 
 $html = str_replace('</head>', $inject . '</head>', $html);
+// Revalidação barata: se nada mudou (mesma sessão), responde 304 sem corpo.
+$etag = '"' . hash('sha256', $html . '|' . session_id()) . '"';
+header('ETag: ' . $etag);
 header('Cache-Control: no-cache, must-revalidate');
+if (($_SERVER['HTTP_IF_NONE_MATCH'] ?? '') === $etag) { http_response_code(304); exit; }
 header('Content-Type: text/html; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: strict-origin-when-cross-origin');

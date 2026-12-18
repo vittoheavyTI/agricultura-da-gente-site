@@ -57,6 +57,7 @@ if ($action === 'save') {
     }
     // Usuários do painel vivem em ag_users; não persistir a lista demonstrativa.
     unset($data['users']);
+    $data = ag_externalize_media($data);
     $json = json_encode($data, JSON_UNESCAPED_UNICODE);
     $db = ag_db();
     $db->prepare('INSERT INTO ag_content (id, data, updated_by) VALUES (1, ?, ?)
