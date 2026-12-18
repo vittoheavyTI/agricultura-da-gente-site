@@ -657,6 +657,43 @@ footer a.social-btn{background:#fffdf7;border-color:#ffffff66}
   footer a.social-btn svg{width:42px;height:42px;flex:0 0 42px}
   footer a.social-btn:hover{background:transparent;border:0;box-shadow:none}
   @media(max-width:760px){footer a.social-btn svg{width:38px;height:38px;flex-basis:38px}}
+
+  /* Botões padronizados na cor oficial da logomarca: verde chapado #556a2f,
+     sem gradiente, sem filete/sombra interna de outra cor (18/12).
+     Cores oficiais da arte 2D: verde #556a2f, marrom #7c4b2a, creme #e8ddc9. */
+  :root{--verde-oficial:#556a2f;--marrom-oficial:#7c4b2a;--creme-oficial:#e8ddc9}
+  .btn:not(.ghost):not(.danger),
+  .btn.clay,
+  .account-btn,nav.main .account-btn,
+  nav.main a.active,
+  .play,.bigplay,
+  .filters button.active,.jobs-filters button.active,
+  .mobile-nav a.active,
+  .partner-nav button:hover,
+  .events-close:hover,.events-nav:hover,
+  .skip,.toast{
+    background:#556a2f;background-image:none;
+    border-color:#556a2f;color:#fff;box-shadow:none}
+  .btn:not(.ghost):not(.danger):hover,
+  .btn.clay:hover,
+  .account-btn:hover,.account-btn.active,nav.main .account-btn:hover,
+  nav.main a.active:hover,
+  .play:hover,.bigplay:hover,
+  .filters button.active:hover,.jobs-filters button.active:hover{
+    background:#556a2f;background-image:none;
+    border-color:#556a2f;color:#fff;box-shadow:none}
+  .btn.ghost{background:transparent;background-image:none;
+    border:2px solid #556a2f;color:#556a2f;box-shadow:none}
+  .btn.ghost:hover{background:#556a2f;background-image:none;
+    border-color:#556a2f;color:#fff;box-shadow:none}
+  .btn.danger{background:#fff;background-image:none;box-shadow:none}
+  .filters button,.jobs-filters button,.weather-actions button,.city-choice,
+  .partner-nav button{border-color:#556a2f;color:#556a2f;background:transparent;background-image:none;box-shadow:none}
+  .filters button:hover,.jobs-filters button:hover,
+  .weather-actions button:hover,.city-choice:hover{
+    background:#556a2f;background-image:none;border-color:#556a2f;color:#fff;box-shadow:none}
+  .mobile-nav .mobile-avatar{background:#556a2f;color:#fff;box-shadow:none}
+  .mobile-nav a.active .mobile-avatar{background:#fff;color:#556a2f;box-shadow:none}
 </style>
 </head>
 <body>
@@ -727,7 +764,7 @@ function seed(d){
 }
 let DB;try{DB=JSON.parse(storage.get(KEY));if(!DB||!DB.settings||!Array.isArray(DB.news)||!Array.isArray(DB.producers))DB=seed(defaultData())}catch(e){DB=seed(defaultData())}
 if(DB.settings.heroTitle==='Um hub de oportunidades para <em>quem vive da terra.</em>')DB.settings.heroTitle='Um hub de <em>oportunidades.</em>';
-if(DB.settings.logo===IMG.logo)DB.settings.logo=IMG.logoAgricultura; if(String(DB.settings.primary||'').toLowerCase()==='#42543c')DB.settings.primary='#556a2f'; /* verde oficial da logomarca (INPI/PDF) */if(Array.isArray(DB.media))DB.media.forEach(m=>{if(m&&m.url===IMG.logo)m.url=IMG.logoAgricultura});
+if(DB.settings.logo===IMG.logo)DB.settings.logo=IMG.logoAgricultura; DB.settings.primary='#556a2f'; /* verde oficial da logomarca (INPI/PDF) */if(Array.isArray(DB.media))DB.media.forEach(m=>{if(m&&m.url===IMG.logo)m.url=IMG.logoAgricultura});
 if(DB.settings.heroText&&DB.settings.heroText.startsWith('Hub de desenvolvimento humano e de oportunidades para a agricultura familiar. '))DB.settings.heroText=DB.settings.heroText.slice('Hub de desenvolvimento humano e de oportunidades para a agricultura familiar. '.length);
 let cart;try{cart=JSON.parse(storage.get(CART_KEY))||[];if(!Array.isArray(cart))cart=[]}catch(e){cart=[]}
 let session;try{session=JSON.parse(storage.sget(SESSION_KEY))||null}catch(e){session=null}
